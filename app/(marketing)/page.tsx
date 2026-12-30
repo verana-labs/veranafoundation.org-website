@@ -1,51 +1,74 @@
 import Link from "next/link";
 import { getOrgStats, formatCount, formatRelative } from "@/app/lib/github";
 import HomeWorkingGroups from "@/app/components/HomeWorkingGroups";
-import HeroGraph from "@/app/components/HeroGraph";
+import ArrowIcon from "@/app/components/ArrowIcon";
 
 // Revalidate the live GitHub stats roughly once a day (ISR).
 export const revalidate = 86400;
 
+const ART = "/assets/img/engraving";
+const WRAP = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
+
 const SPECS = [
   {
-    name: "Verifiable Trust v4",
-    desc: "The verify-first connection model: Verifiable Services, User Agents, Essential Credential Schemas, recursive trust resolution.",
+    name: "Verifiable Trust",
+    desc: "How a person, a service or an AI agent proves who it is.",
     href: "https://verana-labs.github.io/verifiable-trust-spec/",
+    art: "arch",
   },
   {
-    name: "Verifiable Public Registry (VPR) v4",
-    desc: "The trust-registry / public-registry layer: corporations, ecosystems, schemas, the permission tree, trust deposits.",
+    name: "Verifiable Public Registry",
+    desc: "How to publish, and look up, who is allowed to issue or check a credential.",
     href: "https://verana-labs.github.io/verifiable-trust-vpr-spec/",
+    art: "bridge",
   },
 ];
 
 const SOFTWARE = [
   {
-    repo: "verana-labs/verana",
+    repo: "verana-labs/verana-node",
     name: "Verana Ledger",
-    desc: "Cosmos-SDK Layer-1 reference implementation of the VPR spec, with council-based governance.",
+    desc: "The ledger that runs the registry",
     license: "AGPL-3.0",
   },
   {
     repo: "verana-labs/verana-indexer",
     name: "Verana Indexer",
-    desc: "Trust Resolver / query surface. With ToIP TRQP (Trust Registry Query Protocol) v2 endpoint.",
+    desc: "Answers questions about the registry",
     license: "Apache-2.0",
   },
   {
     repo: "verana-labs/vs-agent",
     name: "VS-Agent",
-    desc: "The verifiable-service agent runtime.",
+    desc: "Runs a verifiable service",
     license: "Apache-2.0",
   },
   {
     repo: "verana-labs/verana-frontend",
     name: "Verana Frontend",
-    desc: "Reference web frontend.",
+    desc: "The web interface",
     license: "Apache-2.0",
   },
 ];
 
+const ROLES = [
+  {
+    title: "Owns the specifications",
+    desc: "Both are published under an open license.",
+  },
+  {
+    title: "Maintains the open-source code",
+    desc: "Contributors keep the copyright on their code.",
+  },
+  {
+    title: "Grows the ecosystem",
+    desc: "Grants, integrations, developer relations and partnerships.",
+  },
+  {
+    title: "Issues and administers VNA",
+    desc: "The protocol's utility token, which the Foundation does not own.",
+  },
+];
 
 const FOUNDERS = [
   { name: "2060 OÜ", href: "https://2060.io", logo: "/assets/img/logo_2060.svg" },
@@ -61,9 +84,24 @@ const FOUNDERS = [
   },
 ];
 
-// Fallback contributor initials, used only if the live GitHub fetch fails.
-const CONTRIBUTORS = ["AG", "FR", "JS", "MK", "RB", "TL", "VP", "DW", "NH", "EC"];
-const AVATAR_COLORS = ["#763EF0", "#1FB57A", "#2E2A8F", "#5b2fc9", "#178a5e"];
+type EngravingProps = { name: string; className?: string };
+
+function Engraving({ name, className }: EngravingProps) {
+  return (
+    <picture>
+      <source
+        media="(max-width: 40rem)"
+        srcSet={`${ART}/${name}-small.avif`}
+      />
+      <img
+        src={`${ART}/${name}.avif`}
+        alt=""
+        loading="lazy"
+        className={className}
+      />
+    </picture>
+  );
+}
 
 export default async function HomePage() {
   const stats = await getOrgStats();
@@ -71,292 +109,234 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero-glow relative overflow-hidden border-b border-rule">
-        <HeroGraph />
-        {/* Surface wash above the canvas, below the copy, so the headline
-            reads while the network still goes full-bleed at the edges. */}
-        <div className="hero-vignette" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <p className="tag mb-4">Verana Foundation</p>
-          <h1 className="display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] max-w-4xl">
-            The non-profit steward of the open trust layer.
+      <section className="home-hero band">
+        <picture className="home-hero-art">
+          <source media="(max-width: 40rem)" srcSet={`${ART}/hero-small.avif`} />
+          <img
+            src={`${ART}/hero.avif`}
+            alt=""
+            width={2520}
+            height={1200}
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="fact-bar">
+          <div className={WRAP}>
+            <ul>
+              <li>In formation, stewarded by 2060 OÜ</li>
+              <li>Non-profit</li>
+              <li>
+                Two standards
+                {stats ? `, ${stats.repoCount} public repositories` : ""}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className={`home-hero-copy ${WRAP}`}>
+          <h1 className="display text-[2.8125rem] sm:text-6xl xl:text-[5.375rem] leading-none">
+            Public foundations <br />
+            for digital trust
           </h1>
-          <p className="mt-6 text-lg text-muted max-w-2xl leading-relaxed">
-            A non-profit rebuilding digital trust for the agentic web. The
-            Foundation owns the specifications, stewards the open-source software
-            under Apache 2.0 and AGPL-3.0, and grows the ecosystem around it — in the open,
-            with its community.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/join" className="btn btn-primary">
-              Join the Foundation
-            </Link>
-            <a href="#specifications" className="btn btn-secondary">
-              Read the specifications
-            </a>
+          <div className="lg:pt-2">
+            <p className="text-lg leading-normal">
+              We are a non-profit. We look after two open standards and the
+              software that runs them. Our working groups write both the
+              standards and the software.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#specifications" className="btn btn-primary btn-arrow">
+                Read the standards
+                <ArrowIcon to="below" />
+              </a>
+              <Link href="/join" className="btn btn-secondary btn-arrow non-member">
+                Join
+                <ArrowIcon />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* What the Foundation does */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: "Owns the specifications",
-                desc: "Verifiable Trust and VPR — authored in the open, owned and hosted by the Foundation.",
-              },
-              {
-                title: "Stewards the open source",
-                desc: "Reference open source implementations; copyright held by contributors.",
-              },
-              {
-                title: "Grows the ecosystem",
-                desc: "Grants, integrations, developer relations, partnerships, and the open-source community.",
-              },
-              {
-                title: "Issues & administers VNA",
-                desc: "The protocol's native utility token — which the Foundation does not own.",
-              },
-            ].map((c) => (
-              <div key={c.title} className="card">
-                <h3>{c.title}</h3>
-                <p className="text-sm text-muted leading-relaxed">{c.desc}</p>
-              </div>
-            ))}
+      <section>
+        <div className={`${WRAP} py-20 lg:py-28`}>
+          <div id="specifications" className="section-head">
+            <h2 className="display text-4xl lg:text-6xl">
+              Two standards, written in the open
+            </h2>
+            <p>Anyone can read them and build on them.</p>
           </div>
-          <p className="mt-8 text-sm text-muted max-w-3xl">
-            The Foundation is <strong className="text-ink">fully separate</strong>{" "}
-            from the Verana Council, which governs and secures the live network.{" "}
-            <a
-              href="https://veranacouncil.org"
-              className="text-purple hover:underline"
-              rel="noopener"
-            >
-              See the Council →
-            </a>
-          </p>
-        </div>
-      </section>
-
-      {/* Specifications */}
-      <section
-        id="specifications"
-        className="border-b border-rule reveal scroll-mt-24"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Owned &amp; hosted</p>
-          <h2 className="display text-3xl">Specifications</h2>
-          <div className="accent-line mt-4 mb-10" />
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid lg:grid-cols-[7fr_5fr] gap-5 reveal">
             {SPECS.map((s) => (
               <a
                 key={s.name}
                 href={s.href}
-                rel="noopener"
-                className="repo-card flex flex-col h-full"
+                target="_blank" rel="noopener"
+                className="standard-card"
               >
-                <h3 className="display text-lg">{s.name} ↗</h3>
-                <p className="text-sm text-muted leading-relaxed mt-2">
-                  {s.desc}
-                </p>
-                <span className="badge badge-green mt-auto self-end">
-                  CC BY-SA 4.0
+                <Engraving name={s.art} />
+                <span className="standard-card-licence">
+                  Version 4, CC BY-SA 4.0
                 </span>
+                <div className="standard-card-body">
+                  <h3 className="display text-3xl lg:text-4xl">{s.name}</h3>
+                  <div className="mt-3 flex items-end justify-between gap-6">
+                    <p className="max-w-md">{s.desc}</p>
+                    <span className="btn btn-primary btn-arrow btn-arrow-only">
+                      <ArrowIcon to="outside" />
+                    </span>
+                  </div>
+                </div>
               </a>
             ))}
           </div>
-          <p className="mt-6 text-sm text-muted">
-            Both specifications are licensed{" "}
-            <strong className="text-ink">
-              Creative Commons Attribution-ShareAlike 4.0
-            </strong>{" "}
-            (CC BY-SA 4.0).
-          </p>
         </div>
       </section>
 
-      {/* Software */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-3">
-            <div>
-              <p className="tag mb-3">Stewarded · open source</p>
-              <h2 className="display text-3xl">Open-source software</h2>
-            </div>
-            <a
-              href="https://github.com/verana-labs"
-              className="text-sm text-purple hover:underline"
-              rel="noopener"
-            >
-              github.com/verana-labs ↗
-            </a>
+      <section className="band overflow-hidden">
+        <div className={`${WRAP} pt-20 lg:pt-28`}>
+          <div className="section-head">
+            <h2 className="display text-4xl lg:text-6xl">
+              The software
+            </h2>
+            <p>
+              Four main projects.{" "}
+              <a
+                href="https://github.com/verana-labs"
+                target="_blank" rel="noopener"
+                className="underline underline-offset-4"
+              >
+                See them all on GitHub
+              </a>
+            </p>
           </div>
-          <div className="accent-line mb-10" />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="reveal">
             {SOFTWARE.map((s) => (
               <a
                 key={s.name}
                 href={`https://github.com/${s.repo}`}
-                rel="noopener"
-                className="repo-card flex flex-col h-full"
+                target="_blank" rel="noopener"
+                className="software-row"
               >
-                <span className="repo-name">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-                  </svg>
-                  {s.name}
-                </span>
-                <p className="text-sm text-muted leading-relaxed mt-2">
-                  {s.desc}
-                </p>
-                <span
-                  className={`badge mt-auto self-end ${
-                    s.license === "Apache-2.0" ? "badge-green" : "badge-purple"
-                  }`}
-                >
+                <h3 className="display text-2xl">{s.name}</h3>
+                <p>{s.desc}</p>
+                <span className="software-row-end">
                   {s.license}
+                  <ArrowIcon to="outside" />
                 </span>
               </a>
             ))}
           </div>
-          <p className="mt-6 text-sm text-muted">
-            All modules are <strong className="text-ink">Apache 2.0</strong>{" "}
-            (copyright held by contributors), except the{" "}
-            <strong className="text-ink">Verifiable Public Registry</strong>,
-            which is <strong className="text-ink">AGPL-3.0</strong>.
-          </p>
+          {stats && (
+            <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="flex flex-col-reverse justify-end">
+                <dt className="stat-label">public repositories</dt>
+                <dd className="stat">{stats.repoCount}</dd>
+              </div>
+              <div className="flex flex-col-reverse justify-end">
+                <dt className="stat-label">stars</dt>
+                <dd className="stat">{formatCount(stats.stars)}</dd>
+              </div>
+              <div className="flex flex-col-reverse justify-end">
+                <dt className="stat-label">forks</dt>
+                <dd className="stat">{formatCount(stats.forks)}</dd>
+              </div>
+              {lastActivity && (
+                <div className="flex flex-col-reverse justify-end">
+                  <dt className="stat-label">
+                    last commit
+                    {stats.lastActivityRepo ? `, ${stats.lastActivityRepo}` : ""}
+                  </dt>
+                  <dd className="stat">{lastActivity}</dd>
+                </div>
+              )}
+            </dl>
+          )}
         </div>
+        <Engraving name="square" className="engraving-strip mt-10" />
       </section>
 
-      {/* Living commons */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">A living commons</p>
-          <h2 className="display text-3xl">Built in the open, by a community</h2>
-          <div className="accent-line mt-4 mb-10" />
-
-          {/* Live stats from the verana-labs GitHub org (ISR, daily) */}
-          {stats && (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-              <div className="stat-tile">
-                <div className="stat">{stats.repoCount}</div>
-                <div className="stat-label">Public repos</div>
-              </div>
-              <div className="stat-tile">
-                <div className="stat">{formatCount(stats.stars)}</div>
-                <div className="stat-label">Stars</div>
-              </div>
-              <div className="stat-tile">
-                <div className="stat">{formatCount(stats.forks)}</div>
-                <div className="stat-label">Forks</div>
-              </div>
-              <div className="stat-tile">
-                <div className="stat text-purple" style={{ fontSize: "1.1rem" }}>
-                  {lastActivity ?? "—"}
-                </div>
-                <div className="stat-label">
-                  {stats.lastActivityRepo
-                    ? `last commit · ${stats.lastActivityRepo}`
-                    : "last activity"}
-                </div>
-              </div>
+      <section>
+        <div className={`${WRAP} py-20 lg:py-28`}>
+          <div className="section-head">
+            <h2 className="display text-4xl lg:text-6xl">
+              Working groups
+            </h2>
+            <p>
+              This is where members write the standards and the code.{" "}
+              <Link
+                href="/working-groups"
+                className="underline underline-offset-4"
+              >
+                See all groups
+              </Link>
+            </p>
+          </div>
+          <HomeWorkingGroups />
+          {stats && stats.contributors.length > 0 && (
+            <div className="mt-14 grid lg:grid-cols-[1fr_1fr_26rem] gap-y-6 items-center">
+              <h3 className="display text-3xl">People who write the specs and the code</h3>
+              <ul className="avatar-stack lg:col-span-2 lg:justify-end">
+                {stats.contributors.map((c) => (
+                  <li key={c.login}>
+                    <a
+                      href={c.html_url}
+                      target="_blank" rel="noopener"
+                      title={c.login}
+                      className="avatar-print"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`${c.avatar_url}${
+                          c.avatar_url.includes("?") ? "&" : "?"
+                        }s=88`}
+                        alt={c.login}
+                        width={44}
+                        height={44}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="avatar-img"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
-
-          <div className="grid lg:grid-cols-2 gap-10">
-            {/* Contributors wall */}
-            <div>
-              <h3 className="display text-lg mb-4">Contributors</h3>
-              <div className="flex flex-wrap gap-2">
-                {stats && stats.contributors.length > 0
-                  ? stats.contributors.map((c) => (
-                      <a
-                        key={c.login}
-                        href={c.html_url}
-                        rel="noopener"
-                        title={c.login}
-                        aria-label={c.login}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={`${c.avatar_url}${
-                            c.avatar_url.includes("?") ? "&" : "?"
-                          }s=88`}
-                          alt={c.login}
-                          width={44}
-                          height={44}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className="avatar-img"
-                        />
-                      </a>
-                    ))
-                  : CONTRIBUTORS.map((c, i) => (
-                      <span
-                        key={c}
-                        className="avatar"
-                        style={{
-                          background: AVATAR_COLORS[i % AVATAR_COLORS.length],
-                        }}
-                        aria-hidden="true"
-                      >
-                        {c}
-                      </span>
-                    ))}
-                <a
-                  href="https://github.com/orgs/verana-labs/people"
-                  rel="noopener"
-                  className="avatar"
-                  style={{ background: "#5b5b5b" }}
-                  aria-label="More contributors on GitHub"
-                >
-                  +
-                </a>
-              </div>
-              <p className="text-sm text-muted mt-4">
-                Everyone who authors the specs and maintains the software, in
-                public.{" "}
-                <Link href="/working-groups" className="text-purple hover:underline">
-                  Get involved →
-                </Link>
-              </p>
-            </div>
-            {/* Working-group board */}
-            <div>
-              <h3 className="display text-lg mb-4">Working groups</h3>
-              <HomeWorkingGroups />
-              <p className="text-sm text-muted mt-4">
-                <Link href="/working-groups" className="text-purple hover:underline">
-                  Join a working group →
-                </Link>{" "}
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Founding members */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Founding members</p>
-          <h2 className="display text-2xl mb-8">
-            The organizations that founded the Foundation
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <section>
+        <div className={`${WRAP} pb-20 lg:pb-28`}>
+          <div className="section-head">
+            <h2 className="display text-4xl lg:text-6xl">What the Foundation does</h2>
+            <p>
+              The{" "}
+              <a
+                href="https://veranacouncil.org"
+                target="_blank" rel="noopener"
+                className="underline underline-offset-4"
+              >
+                Verana Council
+              </a>{" "}
+              governs the live network. It is fully separate from the
+              Foundation.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 reveal">
+            {ROLES.map((r) => (
+              <div key={r.title} className="ruled">
+                <h3>{r.title}</h3>
+                <p>{r.desc}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="display text-3xl mt-20 mb-6">Founding members</h3>
+          <div className="grid sm:grid-cols-3 gap-x-8">
             {FOUNDERS.map((f) => (
               <a
                 key={f.name}
                 href={f.href}
-                rel="noopener"
+                target="_blank" rel="noopener"
                 className="logo-wall-item"
                 title={f.name}
                 aria-label={f.name}
@@ -369,44 +349,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Membership — closing section, carries the Join CTA */}
-      <section className="reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <p className="tag mb-3">Membership</p>
-          <h2 className="display text-3xl max-w-2xl">
-            Two ways to join the Foundation
-          </h2>
-          <div className="accent-line mt-4 mb-10" />
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="card">
-              <div className="flex items-center justify-between">
-                <h3 className="display text-xl">Associate Member</h3>
-                <span className="badge badge-purple">dues by org size</span>
-              </div>
-              <p className="text-sm text-muted leading-relaxed">
-                Organizations that support and align with the mission —
-                strategic engagement, advisory input, ecosystem development,
-                research. Non-technical.
+      <section className="band">
+        <div className={`${WRAP} py-20 lg:py-28`}>
+          <div className="section-head">
+            <h2 className="display text-4xl lg:text-6xl">Two ways to join</h2>
+            <p>Both classes can take part in the working groups.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-x-8 gap-y-12">
+            <div className="ruled">
+              <h3>Associate Member</h3>
+              <p className="display text-5xl lg:text-6xl">Dues by size</p>
+              <p>
+                For organizations that back the mission with strategy, advice,
+                research and ecosystem work.
               </p>
             </div>
-            <div className="card">
-              <div className="flex items-center justify-between">
-                <h3 className="display text-xl">Contributor Member</h3>
-                <span className="badge badge-green">free</span>
-              </div>
-              <p className="text-sm text-muted leading-relaxed">
-                Organizations contributing technical &amp; standards work through
-                the working groups — software, specs, schemas. Greater technical
-                obligations.
+            <div className="ruled">
+              <h3>Contributor Member</h3>
+              <p className="display text-5xl lg:text-6xl">Free</p>
+              <p>
+                For organizations and individuals who do technical work on the
+                software, the specifications and the schemas.
               </p>
             </div>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link href="/join" className="btn btn-primary">
-              Join the Foundation
-            </Link>
-            <Link href="/join" className="btn btn-ghost">
-              Compare membership →
+          <div className="mt-12 non-member">
+            <Link href="/join" className="btn btn-primary btn-arrow">
+              Compare and join
+              <ArrowIcon />
             </Link>
           </div>
         </div>

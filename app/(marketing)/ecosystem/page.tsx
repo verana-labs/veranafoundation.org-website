@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ArrowIcon from "@/app/components/ArrowIcon";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Ecosystem",
@@ -10,122 +12,107 @@ export const metadata: Metadata = {
 export default function EcosystemPage() {
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="ecosystem" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Ecosystem</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
-            Growing the open trust layer
+            Building on Verana
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            Adoption is the Foundation&rsquo;s active mandate: funding builders,
-            supporting developers, and bringing partners onto open, neutral
-            infrastructure.
+            Grants, developer support and partnerships for people who build on
+            Verana.
           </p>
-        </div>
-      </section>
-
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-2 gap-6">
-          <div className="card">
-            <span className="badge badge-green self-start">grants</span>
-            <h3>Grants</h3>
-            <p className="text-sm text-muted leading-relaxed">
-              Funding for builders, integrations, and public-good contributions
-              to the trust layer.
-            </p>
-            <Link href="/contact" className="text-sm text-purple hover:underline">
-              Express interest →
-            </Link>
-            <p className="text-xs text-muted">
-              Program details to follow pre-incorporation.
-            </p>
-          </div>
-          <div className="card">
-            <span className="badge badge-purple self-start">devrel</span>
-            <h3>Developer relations</h3>
-            <p className="text-sm text-muted leading-relaxed">
-              Docs, SDKs, and community support around the open-source software.
-            </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              <a href="https://verana.io" rel="noopener" className="text-purple hover:underline">
-                verana.io ↗
-              </a>
-              <a href="https://docs.verana.io" rel="noopener" className="text-purple hover:underline">
-                docs.verana.io ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Playground</p>
-          <h2 className="display text-3xl">See the open trust layer working</h2>
-          <div className="accent-line mt-4 mb-8" />
-          <p className="text-muted max-w-2xl leading-relaxed">
-            The playground is a live demo environment anchored to the Verana
-            testnet. Demo ecosystems issue real credentials, verifiable
-            services prove who they are before you share anything, and you can
-            take part with a wallet on your own phone.
-          </p>
-          <div className="grid md:grid-cols-3 gap-6 mt-10">
-            <div className="card">
-              <h3>Bring your wallet</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Sixteen wallets and agents already interoperate on the
-                playground, including the EUDI reference wallet, swiyu, BC
-                Wallet, NL Wallet, Inji, Paradym, Hologram, and more.
-              </p>
-            </div>
-            <div className="card">
-              <h3>Real credentials, real checks</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Receive credentials, present them to services, and watch trust
-                resolution happen against the testnet registry: nothing is
-                mocked.
-              </p>
-            </div>
-            <div className="card">
-              <h3>Open standards</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Everything runs over W3C Verifiable Credentials, DIDComm, and
-                OpenID4VC, the same rails ecosystems will use in production.
-              </p>
-            </div>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="https://playground.testnet.verana.network"
-              rel="noopener"
-              className="btn btn-primary"
-            >
-              Open the playground ↗
-            </a>
-            <p className="text-sm text-muted">
-              Interested in partnering or integrating?{" "}
-              <Link href="/contact" className="text-purple hover:underline">
-                Get in touch →
-              </Link>
-            </p>
-          </div>
         </div>
       </section>
 
       <section className="reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="card">
-            <h3>Adoption in the wild</h3>
-            <p className="text-sm text-muted leading-relaxed">
-              Independent builders ship on the open protocol, for example 2060&rsquo;s{" "}
-              <a href="https://hologram.zone" rel="noopener" className="text-purple hover:underline">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-x-8 gap-y-12">
+          <div className="ruled">
+            <h2>Grants</h2>
+            <p>
+              Funding for builders, integrations and public-good contributions.
+              Program details to follow pre-incorporation.
+            </p>
+            <Link href="/contact">Express interest →</Link>
+          </div>
+          <div className="ruled">
+            <h2>Developer relations</h2>
+            <p>Docs, SDKs and community support for the open-source software.</p>
+            <a href="https://verana.io" target="_blank" rel="noopener">
+              verana.io ↗
+            </a>
+            <a href="https://docs.verana.io" target="_blank" rel="noopener">
+              docs.verana.io ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="band reveal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="section-head">
+            <h2 className="display text-4xl lg:text-5xl">Try it yourself</h2>
+            <p>
+              The playground is a live demo on the Verana testnet. Demo ecosystems
+              issue real credentials, and services prove who they are before you
+              share anything.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
+            <div className="ruled">
+              <h3>Use your own wallet</h3>
+              <p>
+                Sixteen wallets and agents already work on the playground,
+                including the EUDI reference wallet, swiyu, BC Wallet, NL Wallet,
+                Inji, Paradym and Hologram.
+              </p>
+            </div>
+            <div className="ruled">
+              <h3>Real credentials, real checks</h3>
+              <p>
+                Receive credentials, show them to services and watch each one
+                being checked against the testnet registry.
+              </p>
+            </div>
+            <div className="ruled">
+              <h3>Open standards</h3>
+              <p>
+                Everything runs on W3C Verifiable Credentials, DIDComm and
+                OpenID4VC.
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://playground.testnet.verana.network"
+            target="_blank" rel="noopener"
+            className="btn btn-primary btn-arrow mt-12"
+          >
+            Open the playground
+            <ArrowIcon to="outside" />
+          </a>
+        </div>
+      </section>
+
+      <section className="reveal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-x-8 gap-y-12">
+          <div className="ruled">
+            <h2>Already in use</h2>
+            <p>
+              Independent builders already use the open protocol. One example is
+              2060&rsquo;s{" "}
+              <a href="https://hologram.zone" target="_blank" rel="noopener">
                 Hologram
               </a>
-              : evidence that the standards work in production. The Foundation
-              stewards the neutral protocol underneath; it does not market
-              products.
+              , which shows that the standards work in production. The Foundation
+              does not market products.
             </p>
+          </div>
+          <div className="ruled">
+            <h2>Partner with us</h2>
+            <p>Tell us what you want to connect or build.</p>
+            <Link href="/contact">Get in touch →</Link>
           </div>
         </div>
       </section>

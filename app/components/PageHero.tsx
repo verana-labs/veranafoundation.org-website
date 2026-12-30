@@ -17,8 +17,8 @@ export function PageHero({
   lead?: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-rule">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <section className="band page-head">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         {back ? (
           <p className="mb-4">
             <Link href={back.href} className="tag hover:text-purple transition-colors">

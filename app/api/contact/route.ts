@@ -89,13 +89,12 @@ export async function POST(req: NextRequest) {
     consentAt: new Date().toISOString(),
   };
 
-  // Best-effort: a CRM problem must never fail the user's submission.
   if (!crmConfigured()) {
-    console.warn(
+    console.error(
       "[contact] Relaticle not configured; inquiry not sent to CRM:",
       { topic, name, email, organization: inquiry.organization }
     );
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: false, error: "crm" }, { status: 503 });
   }
 
   try {

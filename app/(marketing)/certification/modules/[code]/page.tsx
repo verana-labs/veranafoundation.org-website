@@ -33,7 +33,7 @@ export default async function ModulePage({ params }: { params: Promise<{ code: s
 
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="mb-4">
             <Link href="/certification" className="tag hover:text-purple transition-colors">
@@ -90,7 +90,7 @@ export default async function ModulePage({ params }: { params: Promise<{ code: s
           Open material, CC BY-SA 4.0.{" "}
           <a
             href={`${CERT_REPO_URL}/blob/main/modules/${mod.code}/README.md`}
-            rel="noopener"
+            target="_blank" rel="noopener"
             className="text-purple hover:underline"
           >
             Source on GitHub ↗

@@ -61,6 +61,15 @@ export default function ApplyForm({
     applyMember,
     {},
   );
+  const redirecting = useRef(false);
+  redirecting.current = pending;
+  // Next.js keeps the old scroll position when a server action redirects.
+  useEffect(
+    () => () => {
+      if (redirecting.current) window.scrollTo({ top: 0, behavior: "instant" });
+    },
+    [],
+  );
   const reviewRef = useRef<HTMLFieldSetElement>(null);
   const payRef = useRef<HTMLDivElement>(null);
   const acceptRef = useRef<HTMLSpanElement>(null);
@@ -70,7 +79,9 @@ export default function ApplyForm({
     const headerH =
       document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
     const y = el.getBoundingClientRect().top + window.scrollY - headerH - 12;
-    window.scrollTo({ top: y, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    el.focus({ preventScroll: true });
   }
 
   // An Associate signature returns the invoice + pay link: show the payment step.
@@ -98,18 +109,20 @@ export default function ApplyForm({
   /** Individuals sign as themselves — their legal name IS the signature. */
   const selfSigned = cls === "contributor" && type === "individual";
 
-  function step1Error(fd: FormData): string | null {
+  function step1Error(fd: FormData): { field: string; message: string } | null {
     const has = (k: string) => !!(fd.get(k) as string)?.trim();
-    if (!has("legalName")) return "Enter the legal name.";
-    if (!selfSigned && !has("signerName")) return "Enter the signatory's name.";
+    if (!has("legalName")) return { field: "legalName", message: "Enter the legal name." };
+    if (!selfSigned && !has("signerName")) return { field: "signerName", message: "Enter the signatory's name." };
     if (cls === "contributor") {
       if (type === "individual" && !has("countryOfResidence"))
-        return "Select the country of residence.";
-      if (type === "organization" && !has("jurisdiction")) return "Select the country.";
+        return { field: "countryOfResidence", message: "Select the country of residence." };
+      if (type === "organization" && !has("jurisdiction"))
+        return { field: "jurisdiction", message: "Select the country." };
     }
     if (cls === "associate") {
-      if (!has("country")) return "Select the country.";
-      if (!has("tier")) return "Choose an annual dues tier.";
+      if (!has("country"))
+        return { field: "country", message: "Select the country." };
+      if (!has("tier")) return { field: "tier", message: "Choose an annual dues tier." };
     }
     return null;
   }
@@ -120,7 +133,8 @@ export default function ApplyForm({
     const fd = new FormData(form);
     const err = step1Error(fd);
     if (err) {
-      setPreviewError(err);
+      setPreviewError(err.message);
+      document.getElementById(err.field)?.focus();
       return;
     }
     setPreviewError("");
@@ -157,16 +171,16 @@ export default function ApplyForm({
           <SectionHeading tag="Membership" title="How will you join?" />
           <div className="flex flex-wrap gap-4 text-sm">
             <label className="flex items-center gap-2">
-              <input type="radio" checked={cls === "contributor"} onChange={() => setCls("contributor")} />
-              Contributor — free
+              <input type="radio" name="classChoice" checked={cls === "contributor"} onChange={() => setCls("contributor")} />
+              Contributor, free
             </label>
             <label className="flex items-center gap-2">
-              <input type="radio" checked={cls === "associate"} onChange={() => setCls("associate")} />
-              Associate — supporting (dues)
+              <input type="radio" name="classChoice" checked={cls === "associate"} onChange={() => setCls("associate")} />
+              Associate, with annual dues
             </label>
           </div>
           {cls === "contributor" && (
-            <div className="flex gap-4 text-sm mt-1">
+            <div role="radiogroup" aria-label="Who is joining" className="flex gap-4 text-sm mt-1">
               {(["individual", "organization"] as const).map((t) => {
                 const disabled = t === "individual" && hasIndividual;
                 return (
@@ -177,6 +191,7 @@ export default function ApplyForm({
                   >
                     <input
                       type="radio"
+                      name="typeChoice"
                       checked={type === t}
                       disabled={disabled}
                       onChange={() => setType(t)}
@@ -210,8 +225,8 @@ export default function ApplyForm({
                     placeholder="corporation / association / …"
                     defaultValue={draft?.entityType}
                   />
-                  <Labeled label="Country" required>
-                    <CountrySelect name="jurisdiction" required defaultValue={draft?.jurisdiction} />
+                  <Labeled htmlFor="jurisdiction" label="Country" required>
+                    <CountrySelect id="jurisdiction" name="jurisdiction" required defaultValue={draft?.jurisdiction} />
                   </Labeled>
                   <Field
                     label="Registered address"
@@ -222,12 +237,13 @@ export default function ApplyForm({
                     hasLogo={hasLogo}
                     onPick={setHasLogo}
                     keptLogo={keptLogo}
-                    consentDefault={draft?.logoDisplayConsent ?? true}
+                    consentDefault={draft?.logoDisplayConsent ?? false}
                   />
                 </>
               ) : (
-                <Labeled label="Country of residence" required>
+                <Labeled htmlFor="countryOfResidence" label="Country of residence" required>
                   <CountrySelect
+                    id="countryOfResidence"
                     name="countryOfResidence"
                     required
                     defaultValue={draft?.countryOfResidence}
@@ -243,8 +259,9 @@ export default function ApplyForm({
                 required
                 defaultValue={draft?.legalName}
               />
-              <Labeled label="Country" required>
+              <Labeled htmlFor="country" label="Country" required>
                 <CountrySelect
+                  id="country"
                   name="country"
                   required
                   defaultValue={draft?.country}
@@ -260,11 +277,11 @@ export default function ApplyForm({
                 hasLogo={hasLogo}
                 onPick={setHasLogo}
                 keptLogo={keptLogo}
-                consentDefault={draft?.logoDisplayConsent ?? true}
+                consentDefault={draft?.logoDisplayConsent ?? false}
               />
               <div className="form-field">
                 <label htmlFor="vatNumber">
-                  VAT number (EU — enables reverse charge)
+                  VAT number (EU, enables reverse charge)
                 </label>
                 <input
                   id="vatNumber"
@@ -278,19 +295,19 @@ export default function ApplyForm({
                   <strong>{countryName(assocCountry)} is in the EU:</strong>{" "}
                   without a VAT number, Estonian VAT will be added to your
                   dues. Reverse charge (0% VAT) requires entering your VAT
-                  number <em>now</em> — it can&rsquo;t be applied after
+                  number <em>now</em>. It can&rsquo;t be applied after
                   signing. To change it later you would have to cancel this
                   membership and apply again with the VAT number.
                 </div>
               )}
-              <Labeled label="Annual dues tier" required>
-                <select name="tier" required defaultValue={draft?.tier ?? ""}>
+              <Labeled htmlFor="tier" label="Annual dues tier" required>
+                <select id="tier" name="tier" required defaultValue={draft?.tier ?? ""}>
                   <option value="" disabled>
                     Choose by headcount…
                   </option>
                   {tiers.map((t) => (
                     <option key={t.id} value={t.id}>
-                      {t.label} — {formatEur(t.amount)}
+                      {t.label}: {formatEur(t.amount)}
                     </option>
                   ))}
                 </select>
@@ -317,10 +334,10 @@ export default function ApplyForm({
           )}
         </fieldset>
 
-        {previewError && <p className="text-sm text-red-600">{previewError}</p>}
+        {previewError && <p role="alert" className="text-sm text-red-600">{previewError}</p>}
 
         <button type="button" className="btn btn-primary w-fit" onClick={toReview} disabled={previewing}>
-          {previewing ? "Preparing…" : "Next — review the agreement"}
+          {previewing ? "Preparing…" : "Next: review the agreement"}
         </button>
       </div>
 
@@ -333,7 +350,7 @@ export default function ApplyForm({
             Review and sign below, or use Back to change anything.
           </div>
         )}
-        <fieldset ref={reviewRef} className="grid gap-3 scroll-mt-24">
+        <fieldset ref={reviewRef} tabIndex={-1} className="outline-none grid gap-3 scroll-mt-24">
           <SectionHeading
             tag={`Membership Agreement (${agreementVersion})`}
             title="Review your agreement"
@@ -354,7 +371,7 @@ export default function ApplyForm({
             <input
               type="checkbox"
               name="socialAnnouncementConsent"
-              defaultChecked={draft?.socialAnnouncementConsent ?? true}
+              defaultChecked={draft?.socialAnnouncementConsent ?? false}
               className="mt-1"
             />
             <span>You may announce our membership on the Foundation&rsquo;s social networks.</span>
@@ -375,7 +392,7 @@ export default function ApplyForm({
           </label>
 
           {state.error && step === 2 && (
-            <p className="text-sm text-red-600">{state.error}</p>
+            <p role="alert" className="text-sm text-red-600">{state.error}</p>
           )}
 
           {!signedIn && (
@@ -414,16 +431,16 @@ export default function ApplyForm({
       {/* ── Step 3: payment (Associate) ──────────────────────────────── */}
       {state.success && (
         <div className={step === 3 ? "grid gap-8" : "hidden"}>
-          <div ref={payRef} className="scroll-mt-24">
+          <div ref={payRef} tabIndex={-1} className="outline-none scroll-mt-24">
             <p className="tag mb-3">Application signed</p>
             <h2 className="display text-3xl sm:text-4xl leading-tight">
-              One last step — payment
+              One last step: payment
             </h2>
             <div className="accent-line mt-5" />
           </div>
 
           <p className="text-muted leading-relaxed max-w-prose">
-            Thank you — the Membership Agreement for{" "}
+            Thank you. The Membership Agreement for{" "}
             <strong className="text-ink">{state.success.memberName}</strong> is
             signed, and a copy is on its way to your inbox. Your Associate
             membership activates as soon as the annual dues are received.
@@ -486,7 +503,7 @@ function LogoField({
   hasLogo,
   onPick,
   keptLogo = false,
-  consentDefault = true,
+  consentDefault = false,
 }: {
   hasLogo: boolean;
   onPick: (has: boolean) => void;
@@ -523,7 +540,7 @@ function LogoField({
           }}
         />
         <p className="hint">
-          SVG, PNG, WebP or JPG — max 1 MB.
+          SVG, PNG, WebP or JPG, 1 MB at most.
           {keptLogo && " Your earlier pick is kept; choose a file only to replace it."}
         </p>
       </div>
@@ -537,7 +554,7 @@ function LogoField({
             className="h-16 w-16 object-contain rounded border border-rule bg-surface p-1"
           />
           <p className="text-xs text-muted">
-            Preview — shown at small sizes, so check it stays legible.
+            Preview. It is shown at small sizes, so check it stays legible.
           </p>
         </div>
       )}
@@ -567,17 +584,19 @@ function Req() {
 
 /** Label wrapper for non-`<input>` controls (selects, CountrySelect). */
 function Labeled({
+  htmlFor,
   label,
   required,
   children,
 }: {
+  htmlFor: string;
   label: string;
   required?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div className="form-field">
-      <label>
+      <label htmlFor={htmlFor}>
         {label} {required && <Req />}
       </label>
       {children}

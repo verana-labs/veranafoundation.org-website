@@ -2,10 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-export type LocalTimeFormat = "short" | "long" | "date" | "time";
+export type LocalTimeFormat = "short" | "meeting" | "long" | "date" | "time";
 
 const OPTIONS: Record<LocalTimeFormat, Intl.DateTimeFormatOptions> = {
   short: { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" },
+  meeting: {
+    weekday: "short", day: "numeric", month: "short",
+    hour: "2-digit", minute: "2-digit",
+  },
   long: {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
     hour: "2-digit", minute: "2-digit",

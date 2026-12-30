@@ -34,7 +34,7 @@ export default function SettingsForm({
       </p>
       {state.error && <p className="text-sm text-red-600 mt-3">{state.error}</p>}
       {state.ok && !pending && (
-        <p className="text-sm mt-3" style={{ color: "var(--color-green)" }}>
+        <p className="text-sm mt-3 text-green-dark">
           Saved.
         </p>
       )}

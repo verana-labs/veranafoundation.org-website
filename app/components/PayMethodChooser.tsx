@@ -21,8 +21,8 @@ export default function PayMethodChooser({
   const [method, setMethod] = useState<"card" | "bank" | null>(null);
 
   const options = [
-    payUrl && { id: "card" as const, label: "Card", hint: "Pay online now — activates immediately" },
-    bankDetails && { id: "bank" as const, label: "Bank transfer", hint: "Wire from your bank — activates on receipt" },
+    payUrl && { id: "card" as const, label: "Card", hint: "Pay online now, activates immediately" },
+    bankDetails && { id: "bank" as const, label: "Bank transfer", hint: "Wire from your bank, activates on receipt" },
   ].filter(Boolean) as { id: "card" | "bank"; label: string; hint: string }[];
 
   if (options.length === 0) {
@@ -85,7 +85,7 @@ export default function PayMethodChooser({
           <p className="text-xs text-muted mt-3 leading-relaxed">
             Use <strong className="text-ink">{invoiceNumber}</strong> as the
             payment reference. Your membership activates automatically once the
-            transfer arrives (typically 1–2 business days) — we&rsquo;ll email a
+            transfer arrives (typically 1–2 business days). We&rsquo;ll email a
             receipt.
           </p>
         </div>

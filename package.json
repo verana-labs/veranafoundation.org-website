@@ -6,6 +6,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/patch-next-font.mjs",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",

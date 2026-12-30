@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useTransition } from "react";
 import { joinWg, leaveWg, withdrawJoinRequest } from "./actions";
 
@@ -30,22 +32,39 @@ export default function JoinControls({
   visibility: "public" | "private";
   requestStatus: JoinRequestStatus;
 }) {
+  const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [note, setNote] = useState("");
 
+  const compareLink = (
+    <Link href="/join" className="text-purple">
+      Compare memberships and join →
+    </Link>
+  );
+
   if (!signedIn) {
     return (
       <p className="text-sm text-muted">
-        <a href="/login" className="text-purple hover:underline">Sign in</a> to
-        participate. {lockReason}
-        {visibility === "private" && " This group is private: joining needs a lead's approval."}
+        <a
+          href={`/login?callbackUrl=${encodeURIComponent(pathname)}`}
+          className="text-purple"
+        >
+          Sign in
+        </a>{" "}
+        to participate. {lockReason}
+        {visibility === "private" && " This group is private: joining needs a lead's approval."}{" "}
+        {compareLink}
       </p>
     );
   }
   if (!accessible && !joined) {
-    return <p className="text-sm text-muted">{lockReason}</p>;
+    return (
+      <p className="text-sm text-muted">
+        {lockReason} {compareLink}
+      </p>
+    );
   }
 
   function run(fn: () => Promise<{ error?: string; message?: string }>) {
@@ -151,9 +170,9 @@ export default function JoinControls({
         </div>
       )}
       {message && !error && (
-        <p className="text-sm mt-2" style={{ color: "var(--color-green)" }}>{message}</p>
+        <p role="status" className="text-sm mt-2 text-green-dark">{message}</p>
       )}
-      {error && <p className="text-sm text-red-600 mt-2">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-600 mt-2">{error}</p>}
     </div>
   );
 }

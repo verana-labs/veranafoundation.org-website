@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listPostsWithPreview } from "@/app/lib/blog";
-import { Markdown } from "@/app/components/Markdown";
 import { AuthorByline } from "@/app/components/AuthorByline";
 
 export const metadata: Metadata = {
@@ -30,81 +29,61 @@ export default async function BlogPage() {
 
   return (
     <>
-      <section className="border-b border-rule">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <section className="band page-head">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <p className="tag mb-4">Blog</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight">
-            Announcements &amp; the public record
+            Announcements and the public record
           </h1>
           <div className="accent-line mt-6" />
         </div>
       </section>
 
       <section>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {posts.length === 0 ? (
-            <p className="text-sm text-muted">
+            <p className="text-muted">
               No posts yet. More to come as the Foundation incorporates and the
               working groups publish their milestones.
             </p>
           ) : (
-            <div className="flex flex-col gap-10">
-              {posts.map((p) => (
-                <article key={p.slug} className="blog-card reveal">
-                  {/* media preview */}
-                  {p.media ? (
-                    <Link href={`/blog/${p.slug}`} className="blog-card-media block">
-                      {p.media.kind === "image" ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={p.media.url} alt="" loading="lazy" />
-                      ) : (
-                        <video src={p.media.url} controls preload="metadata" />
-                      )}
-                    </Link>
-                  ) : null}
-
-                  <div className="blog-card-body">
-                    {/* meta row: clickable author (avatar + name) and tag/date */}
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <AuthorByline
-                        author={p.author}
-                        avatar={p.authorAvatar}
-                        social={p.authorSocial}
-                        size={36}
+            posts.map((p, i) => (
+              <article
+                key={p.slug}
+                className={`post-row ${i === 0 ? "post-row-first" : ""}`}
+              >
+                {p.media && (
+                  <div className="post-row-media">
+                    {p.media.kind === "image" ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={p.media.url}
+                        alt=""
+                        loading={i === 0 ? undefined : "lazy"}
                       />
-                      <p className="text-xs uppercase tracking-wider text-muted font-mono">
-                        {p.tag}
-                        {p.date ? ` · ${formatDate(p.date)}` : ""}
-                      </p>
-                    </div>
-
-                    <h2 className="display text-2xl sm:text-3xl leading-tight mt-3">
-                      <Link href={`/blog/${p.slug}`} className="hover:underline">
-                        {p.title}
-                      </Link>
-                    </h2>
-
-                    {p.excerpt ? (
-                      <p className="text-base text-muted leading-relaxed mt-3">
-                        {p.excerpt}
-                      </p>
-                    ) : null}
-
-                    {p.teaser ? (
-                      <div className="blog-card-teaser mt-3">
-                        <Markdown source={p.teaser} />
-                      </div>
-                    ) : null}
-
-                    <div className="mt-5">
-                      <Link href={`/blog/${p.slug}`} className="blog-readmore">
-                        Read more →
-                      </Link>
-                    </div>
+                    ) : (
+                      <video src={`${p.media.url}#t=0.1`} preload="metadata" muted playsInline aria-hidden="true" />
+                    )}
                   </div>
-                </article>
-              ))}
-            </div>
+                )}
+                <div className="post-row-text">
+                  <p className="text-muted">
+                    {p.tag}
+                    {p.date ? ` · ${formatDate(p.date)}` : ""}
+                  </p>
+                  <h2 className="display">
+                    <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+                  </h2>
+                  {p.excerpt && <p className="text-muted">{p.excerpt}</p>}
+                  <AuthorByline
+                    author={p.author}
+                    avatar={p.authorAvatar}
+                    social={p.authorSocial}
+                    size={28}
+                  />
+                </div>
+              </article>
+            ))
           )}
         </div>
       </section>

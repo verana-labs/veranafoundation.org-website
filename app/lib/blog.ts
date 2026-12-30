@@ -47,10 +47,9 @@ export type PostMeta = {
 
 export type Post = PostMeta & { bodyMarkdown: string };
 
-/** A post enriched for the list page: a media preview and a text teaser. */
+/** A post enriched for the list page: a media preview. */
 export type PostPreview = PostMeta & {
   media: { kind: "image" | "video"; url: string } | null;
-  teaser: string; // first body paragraphs (plain-ish markdown, media stripped)
 };
 
 type RawFrontMatter = Record<string, string>;
@@ -142,20 +141,6 @@ function firstMedia(
   candidates.sort((a, b) => a.at - b.at);
   const { kind, url } = candidates[0];
   return { kind, url };
-}
-
-/** First N body paragraphs as a teaser, with media/headings/HTML stripped. */
-function teaserParagraphs(markdown: string, max = 3): string {
-  const blocks = markdown
-    .split(/\n{2,}/)
-    .map((b) => b.trim())
-    .filter(Boolean)
-    // drop media-only blocks, headings, html tags, and hr
-    .filter((b) => !/^!\[/.test(b))
-    .filter((b) => !/^<(img|video|source|figure)/i.test(b))
-    .filter((b) => !/^#{1,6}\s/.test(b))
-    .filter((b) => b !== "---");
-  return blocks.slice(0, max).join("\n\n");
 }
 
 function isDraft(data: RawFrontMatter): boolean {
@@ -255,7 +240,7 @@ export async function getPost(slug: string): Promise<Post | null> {
 
 /**
  * Posts enriched for the list page: each with a validated avatar, the first
- * media in the body, and a short text teaser. Fetches each post's body (one
+ * media in the body. Fetches each post's body (one
  * extra request per post, ISR-cached). Returns [] if GitHub is unreachable.
  */
 export async function listPostsWithPreview(): Promise<PostPreview[]> {
@@ -279,7 +264,6 @@ export async function listPostsWithPreview(): Promise<PostPreview[]> {
           ...meta,
           authorAvatar,
           media: firstMedia(body),
-          teaser: teaserParagraphs(body),
         } satisfies PostPreview;
       }),
     );

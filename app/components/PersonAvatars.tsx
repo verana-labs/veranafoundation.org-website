@@ -35,7 +35,7 @@ export default function PersonAvatars({
             <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
           ) : (
             <span
-              className="grid w-full h-full place-items-center bg-purple text-white font-semibold"
+              className="grid w-full h-full place-items-center bg-purple text-on-purple font-semibold"
               style={{ fontSize: size * 0.38 }}
             >
               {initialsOf(p.name)}

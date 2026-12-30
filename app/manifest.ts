@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    background_color: "#fafafb",
-    theme_color: "#763ef0",
+    background_color: "#f6f1ff",
+    theme_color: "#4b16c9",
     icons: [
       {
         src: "/assets/img/favicon.svg",

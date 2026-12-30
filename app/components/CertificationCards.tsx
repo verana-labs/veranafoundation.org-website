@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Certificator, ModuleMeta, Track } from "@/app/lib/certification";
 import { trackHours } from "@/app/lib/certification";
+import ArrowIcon from "@/app/components/ArrowIcon";
 
 /** Small status pill for a module's editorial state. */
 export function ModuleStatusBadge({ status }: { status: ModuleMeta["status"] }) {
@@ -49,25 +50,17 @@ export function ModuleRow({ m, note }: { m: ModuleMeta; note?: string }) {
   );
 }
 
-/** Track summary card for the overview grid. */
-export function TrackCard({ track, modules }: { track: Track; modules: ModuleMeta[] }) {
-  const hours = trackHours(track, modules);
-  const beyondCore = [
-    ...track.modules,
-    ...(track.choice ?? []).map((g) => g.join(" or ")),
-    ...(track.reduced ?? []).map((c) => `${c} (reading)`),
-  ];
+/** Track summary row for the overview list. */
+export function TrackRow({ track, modules }: { track: Track; modules: ModuleMeta[] }) {
   return (
-    <Link href={`/certification/tracks/${track.slug}`} className="card hover:border-muted transition-colors">
-      <div className="flex items-center justify-between gap-2">
-        <span className="badge">level {track.level}</span>
-        <TrackPhaseBadge phase={track.phase} />
-      </div>
-      <h3>{track.name}</h3>
-      <p className="text-sm text-muted leading-relaxed">{track.summary}</p>
-      <p className="text-xs text-muted mt-auto">
-        {beyondCore.length ? `Core + ${beyondCore.join(", ")}` : "Core modules only"} · {hoursLabel(hours)}
-      </p>
+    <Link href={`/certification/tracks/${track.slug}`} className="software-row">
+      <h3 className="display text-2xl">{track.name}</h3>
+      <p>{track.summary}</p>
+      <span className="software-row-end">
+        Level {track.level}, {hoursLabel(trackHours(track, modules))}
+        {track.phase > 1 ? `, phase ${track.phase}` : ""}
+        <ArrowIcon />
+      </span>
     </Link>
   );
 }
@@ -105,7 +98,7 @@ export function CertificatorCard({
           ))}
         </dd>
       </dl>
-      <a href={c.website} rel="noopener" className="text-sm text-purple hover:underline mt-1">
+      <a href={c.website} target="_blank" rel="noopener" className="text-sm text-purple hover:underline mt-1">
         {c.website.replace(/^https?:\/\//, "")} ↗
       </a>
     </div>

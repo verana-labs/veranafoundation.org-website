@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/app/lib/db";
-import { flagEmoji, countryName } from "@/app/lib/countries";
+import { countryName } from "@/app/lib/countries";
+import ArrowIcon from "@/app/components/ArrowIcon";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Members",
@@ -54,7 +56,8 @@ export default async function MembersPage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="members" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Members</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -62,9 +65,8 @@ export default async function MembersPage() {
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            Associate members fund and govern the open trust layer; Contributors
-            build it. Together they keep verifiable trust a public utility — not
-            a product.
+            Associate members fund and govern the open trust layer. Contributors
+            build it.
           </p>
         </div>
       </section>
@@ -72,18 +74,16 @@ export default async function MembersPage() {
       {/* Associates */}
       <section className="border-b border-rule">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Associate members</p>
-          <h2 className="display text-3xl">Supporting organizations</h2>
-          <div className="accent-line mt-4 mb-10" />
+          <h2 className="display text-4xl lg:text-5xl mb-10">Associate members</h2>
           {associates.length === 0 ? (
             <p className="text-muted">
               Associate members will appear here.{" "}
-              <Link href="/join" className="text-purple hover:underline">
+              <Link href="/join" className="text-purple hover:underline non-member">
                 Become the first →
               </Link>
             </p>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8">
               {associates.map((m) => (
                 <div
                   key={m.id}
@@ -112,52 +112,44 @@ export default async function MembersPage() {
       </section>
 
       {/* Contributors */}
-      <section className="border-b border-rule">
+      <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Contributors</p>
-          <h2 className="display text-3xl">Building the trust layer</h2>
-          <div className="accent-line mt-4 mb-10" />
+          <h2 className="display text-4xl lg:text-5xl mb-10">Contributors</h2>
           {contributors.length === 0 ? (
             <p className="text-muted">
               Contributor members will appear here.{" "}
-              <Link href="/apply" className="text-purple hover:underline">
-                Join as a Contributor — it&rsquo;s free →
+              <Link href="/apply" className="text-purple hover:underline non-member">
+                Join as a Contributor, it&rsquo;s free →
               </Link>
             </p>
           ) : (
-            <ul className="flex flex-wrap gap-3">
-              {contributors.map((m) => {
-                const country = m.jurisdiction ?? m.countryOfResidence;
-                const flag = flagEmoji(country);
-                return (
-                  <li
-                    key={m.id}
-                    className="inline-flex items-center gap-2 rounded-full border border-rule bg-card px-4 py-1.5 text-sm"
-                    title={countryName(country) ?? undefined}
-                  >
-                    <span>{m.legalName}</span>
-                    {flag && <span aria-hidden="true">{flag}</span>}
-                  </li>
-                );
-              })}
+            <ul className="group-index">
+              {contributors.map((m) => (
+                <li key={m.id} className="group-index-row">
+                  <span className="display text-2xl">{m.legalName}</span>
+                  <span className="text-sm text-muted">
+                    {countryName(m.jurisdiction ?? m.countryOfResidence)}
+                  </span>
+                </li>
+              ))}
             </ul>
           )}
         </div>
       </section>
 
       {/* CTA */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="card max-w-2xl">
-            <p className="tag mb-3">Join them</p>
-            <h3 className="display text-2xl">Your organization belongs here</h3>
-            <p className="text-sm text-muted leading-relaxed mt-2">
+      <section className="band non-member">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="max-w-2xl">
+            <h2 className="display text-4xl lg:text-5xl">Become a member</h2>
+            <p className="text-lg leading-relaxed mt-5">
               Contributor membership is free for individuals and organizations
               doing technical and standards work; Associate membership funds the
               Foundation and carries governance rights.
             </p>
-            <Link href="/join" className="btn btn-primary w-fit mt-5">
-              Become a member
+            <Link href="/join" className="btn btn-primary btn-arrow mt-8">
+              Compare and join
+              <ArrowIcon />
             </Link>
           </div>
         </div>

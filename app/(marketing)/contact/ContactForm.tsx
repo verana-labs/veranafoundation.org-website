@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const TOPICS = [
-  { value: "membership-associate", label: "Membership — Associate" },
-  { value: "membership-contributor", label: "Membership — Contributor" },
+  { value: "membership-associate", label: "Membership: Associate" },
+  { value: "membership-contributor", label: "Membership: Contributor" },
   { value: "working-group", label: "Working group participation" },
   { value: "certification", label: "Certification program" },
   { value: "certificator", label: "Certification: become a certificator" },
@@ -17,7 +17,6 @@ const TOPICS = [
 const MIN_MESSAGE = 50;
 const MAX_MESSAGE = 4000;
 
-const VALIDATION_MSG = `Please complete the required fields — a valid email and a message of at least ${MIN_MESSAGE} characters — then try again.`;
 const SUBMIT_MSG =
   "Sorry, we couldn't send your message just now. Please try again in a moment.";
 
@@ -47,7 +46,7 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
   // into view whenever we reach a success or error state.
   useEffect(() => {
     if (status === "success" || status === "error") {
-      bannerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      bannerRef.current?.scrollIntoView({ behavior: "auto", block: "center" });
     }
   }, [status]);
 
@@ -63,10 +62,13 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
       return;
     }
 
-    if (!form.checkValidity() || message.trim().length < MIN_MESSAGE) {
-      form.reportValidity();
-      setErrorMsg(VALIDATION_MSG);
-      setStatus("error");
+    (form.elements.namedItem("message") as HTMLTextAreaElement).setCustomValidity(
+      message.trim().length < MIN_MESSAGE
+        ? `Please write at least ${MIN_MESSAGE} characters.`
+        : "",
+    );
+    if (!form.reportValidity()) {
+      setStatus("idle");
       return;
     }
 
@@ -114,7 +116,6 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
         className="card scroll-mt-24"
         style={{
           borderColor: "var(--color-green)",
-          borderLeftWidth: 4,
           background: "color-mix(in srgb, var(--color-green) 8%, var(--color-card))",
         }}
       >
@@ -125,8 +126,8 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
           Message sent
         </h3>
         <p className="text-muted leading-relaxed">
-          Thank you — we received your message and will route it to the right
-          person. We reply within a few business days.
+          Thank you. We received your message and reply within a few business
+          days.
         </p>
         <button
           type="button"
@@ -153,9 +154,8 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
           className="scroll-mt-24"
           style={{
             border: "1px solid #e5484d",
-            borderLeftWidth: 4,
             background: "color-mix(in srgb, #e5484d 10%, var(--color-card))",
-            borderRadius: 10,
+            borderRadius: 4,
             padding: "1rem 1.25rem",
             marginBottom: "1rem",
             display: "flex",
@@ -165,7 +165,7 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
         >
           <strong
             className="display"
-            style={{ color: "#c0392b", fontSize: "1.05rem" }}
+            style={{ color: "var(--color-red-600)", fontSize: "1.05rem" }}
           >
             Couldn&rsquo;t send your message
           </strong>
@@ -297,11 +297,15 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
           minLength={MIN_MESSAGE}
           maxLength={MAX_MESSAGE}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            e.target.setCustomValidity("");
+            setMessage(e.target.value);
+          }}
+          aria-describedby="message-hint"
           placeholder="What is your organization, what are you interested in, and what timeline are you on?"
         />
-        <p className="hint">
-          {message.length} / {MAX_MESSAGE} (min {MIN_MESSAGE})
+        <p id="message-hint" className="hint">
+          At least {MIN_MESSAGE} characters. {message.length} / {MAX_MESSAGE}
         </p>
       </div>
 
@@ -336,9 +340,6 @@ export default function ContactForm({ defaultTopic = "" }: { defaultTopic?: stri
         <button type="submit" className="btn btn-primary" disabled={submitting}>
           {submitting ? "Sending…" : "Send message"}
         </button>
-        <span className="text-xs text-muted">
-          We do not publish email addresses; messages are routed internally.
-        </span>
       </div>
     </form>
   );

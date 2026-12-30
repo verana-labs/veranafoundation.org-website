@@ -88,7 +88,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
                 minutes, and the sessions and transcripts of groups you belong to.
               </li>
               {write && (
-                <li className="wg-tile" style={{ borderLeftColor: "var(--color-purple)" }}>
+                <li className="wg-tile">
                   <strong>Write</strong> — everything you can do on the site: join or leave groups,
                   and as a lead manage people, meetings, settings and publish minutes. Every change is
                   recorded in the audit log as made through this application.
@@ -97,7 +97,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
             </ul>
             {client.clientUri && (
               <p className="text-xs text-muted mt-3">
-                Application site: <a href={client.clientUri} rel="noopener" className="text-purple hover:underline">{client.clientUri}</a>
+                Application site: <a href={client.clientUri} target="_blank" rel="noopener" className="text-purple hover:underline">{client.clientUri}</a>
               </p>
             )}
             <p className="text-xs text-muted mt-3">

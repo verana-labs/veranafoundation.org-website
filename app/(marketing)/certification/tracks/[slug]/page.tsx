@@ -126,8 +126,8 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
               <h3>How to enrol</h3>
               {isFundamentals ? (
                 <p className="text-sm text-muted leading-relaxed">
-                  Online, on this site, when the first exam window opens. Free during the first year
-                  of the program.
+                  Online, on this site, when the first exam window opens. Free until the end of
+                  2027.
                 </p>
               ) : (
                 <p className="text-sm text-muted leading-relaxed">
@@ -147,7 +147,7 @@ export default async function TrackPage({ params }: { params: Promise<{ slug: st
                   <ul className="text-sm space-y-2">
                     {delivering.map((c) => (
                       <li key={c.slug} className="flex flex-wrap items-center gap-2">
-                        <a href={c.website} rel="noopener" className="text-purple hover:underline">
+                        <a href={c.website} target="_blank" rel="noopener" className="text-purple hover:underline">
                           {c.name}
                         </a>
                         <CertificatorStatusBadge status={c.status} />

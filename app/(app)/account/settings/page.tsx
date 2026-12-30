@@ -22,7 +22,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Settings</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">

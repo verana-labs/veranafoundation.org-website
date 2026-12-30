@@ -37,7 +37,7 @@ export default function ConnectedApps({ grants, mcpUrl }: { grants: GrantRow[]; 
                   {g.scope === "write" ? "read-write" : "read"}
                 </span>
                 {g.clientUri && (
-                  <a href={g.clientUri} rel="noopener" className="text-purple hover:underline ml-2 text-xs">
+                  <a href={g.clientUri} target="_blank" rel="noopener" className="text-purple hover:underline ml-2 text-xs">
                     {g.clientUri}
                   </a>
                 )}
