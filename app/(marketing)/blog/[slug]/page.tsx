@@ -50,7 +50,7 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">
             {post.tag}

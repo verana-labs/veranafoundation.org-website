@@ -111,6 +111,7 @@ model Member {
   // consent
   socialAnnouncementConsent Boolean @default(false) // ok to announce their membership on our social networks
   logoDisplayConsent        Boolean @default(false) // ok to display the logo on veranafoundation.org (asked at upload)
+  logoVeranaSitesConsent    Boolean @default(false) // ok to display the logo on the other Verana websites
 
   // billing / tax
   primaryEmail     String

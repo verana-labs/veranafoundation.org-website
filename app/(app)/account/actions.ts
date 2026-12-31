@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/app/lib/db";
 import { currentUser } from "@/app/lib/authz";
-import { saveMemberLogo, removeMemberLogo, LogoError } from "@/app/lib/logo";
+import { saveMemberLogo, updateLogoConsent, removeMemberLogo, LogoError } from "@/app/lib/logo";
 
 /** Count active (non-removed) access entries of a role, optionally excluding an email. */
 async function roleCount(
@@ -173,18 +173,22 @@ export async function uploadOrgLogo(formData: FormData): Promise<{ error?: strin
   const member = await db.member.findUnique({ where: { id: memberId } });
   if (!member || member.type !== "organization") return { error: "Not found." };
 
+  const consent = {
+    displayConsent: formData.get("logoDisplayConsent") === "on",
+    veranaSitesConsent: formData.get("logoVeranaSitesConsent") === "on",
+    actor: { userId: user.id, email: user.email },
+  };
+
   const file = formData.get("logo");
   if (!(file instanceof File) || file.size === 0) {
-    return { error: "Choose a logo file first." };
+    if (!member.logoUri) return { error: "Choose a logo file first." };
+    await updateLogoConsent({ memberId, ...consent });
+    revalidatePath("/account");
+    return {};
   }
 
   try {
-    await saveMemberLogo({
-      memberId,
-      file,
-      displayConsent: formData.get("logoDisplayConsent") === "on",
-      actor: { userId: user.id, email: user.email },
-    });
+    await saveMemberLogo({ memberId, file, ...consent });
   } catch (e) {
     if (e instanceof LogoError) return { error: e.message };
     console.error("[account] logo upload failed", e);

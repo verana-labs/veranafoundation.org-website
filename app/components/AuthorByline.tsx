@@ -18,7 +18,8 @@ export function AuthorByline({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={avatar}
-      alt={author}
+      alt=""
+      loading="lazy"
       width={size}
       height={size}
       className="rounded-full object-cover shrink-0"
@@ -26,7 +27,7 @@ export function AuthorByline({
     />
   ) : null;
 
-  const name = <span className="text-sm text-muted font-mono">By {author}</span>;
+  const name = <span className="text-sm text-muted">By {author}</span>;
 
   if (social) {
     return (
@@ -37,7 +38,7 @@ export function AuthorByline({
         className="flex items-center gap-3 group w-fit"
       >
         {avatarImg}
-        <span className="text-sm text-muted font-mono group-hover:text-ink group-hover:underline">
+        <span className="text-sm text-muted group-hover:text-ink group-hover:underline">
           By {author}
         </span>
       </a>

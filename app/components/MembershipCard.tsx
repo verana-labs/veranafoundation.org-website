@@ -46,6 +46,7 @@ export type MembershipCardData = {
   logoUrl?: string | null;
   /** Current display consent — preselects the checkbox when replacing. */
   logoConsent?: boolean;
+  logoVeranaSitesConsent?: boolean;
   /** When set, a "Download agreement" link to the signed PDF is shown. */
   agreementHref?: string | null;
   /** When set, a ⋮ actions menu is shown top-right. */
@@ -78,6 +79,7 @@ export default function MembershipCard({
   showVat,
   logoUrl,
   logoConsent,
+  logoVeranaSitesConsent,
   agreementHref,
   menu,
 }: MembershipCardData) {
@@ -245,7 +247,7 @@ export default function MembershipCard({
                       setMenuOpen(false);
                     }}
                   >
-                    {logoUrl ? "Replace logo" : "Upload logo"}
+                    {logoUrl ? "Edit logo" : "Upload logo"}
                   </button>
                 )}
                 {menu!.canEditLogo && logoUrl && (
@@ -373,6 +375,15 @@ export default function MembershipCard({
               className="mt-0.5"
             />
             <span>We may display this logo on veranafoundation.org.</span>
+          </label>
+          <label className="flex items-start gap-2 text-xs">
+            <input
+              type="checkbox"
+              name="logoVeranaSitesConsent"
+              defaultChecked={logoVeranaSitesConsent}
+              className="mt-0.5"
+            />
+            <span>We may display this logo on other Verana websites, such as verana.io and veranacouncil.org.</span>
           </label>
           {logoError && <p className="text-xs text-red-600">{logoError}</p>}
           <div className="flex gap-2">

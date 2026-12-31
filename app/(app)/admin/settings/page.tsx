@@ -6,7 +6,7 @@ import { renderTemplateHtml } from "@/app/lib/agreement-html";
 import { PageHero, Section } from "@/app/components/PageHero";
 import VersionSelector from "./VersionSelector";
 
-export const metadata: Metadata = { title: "Settings" };
+export const metadata: Metadata = { title: "Settings · Admin" };
 
 const STATUS_NOTE: Record<string, string> = {
   modified: "modified since publish — not selectable",

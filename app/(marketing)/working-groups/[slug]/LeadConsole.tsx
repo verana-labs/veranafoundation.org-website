@@ -156,7 +156,7 @@ export default function LeadConsole({
         <h3 className="display text-lg">Meeting schedule</h3>
         {!calendarReady && (
           <p className="text-sm text-amber-700 mt-2">
-            Google Calendar isn&apos;t configured on this server — schedules save,
+            Google Calendar isn&apos;t configured on this server. Schedules save,
             but no invitations go out until it is.
           </p>
         )}
@@ -175,7 +175,7 @@ export default function LeadConsole({
         )}
         {schedule?.syncedAt && !schedule.syncError && (
           <p className="text-sm text-muted mt-2">
-            In sync with Google Calendar — participants are invited automatically.
+            In sync with Google Calendar. Participants are invited automatically.
           </p>
         )}
 
@@ -233,8 +233,8 @@ export default function LeadConsole({
             <p className="text-sm text-red-600">{saveState.error}</p>
           )}
           {saveState.ok && !saving && (
-            <p className="text-sm" style={{ color: "var(--color-green)" }}>
-              Schedule saved and synced — invitations are on their way.
+            <p className="text-sm text-green-dark">
+              Schedule saved and synced. Invitations are on their way.
             </p>
           )}
           <div className="flex gap-2 pt-1">
@@ -271,7 +271,7 @@ export default function LeadConsole({
             </p>
             <input
               type="text"
-              className="mt-3 text-sm w-full max-w-sm"
+              className="field mt-3 text-sm max-w-sm"
               placeholder="Optional note (e.g. public holiday)"
               value={cancelNote}
               onChange={(e) => setCancelNote(e.target.value)}
@@ -286,11 +286,11 @@ export default function LeadConsole({
                       <span className={struck ? "line-through text-muted" : ""}>
                         <LocalTime iso={o.startIso} format="long" />
                         {o.cancelled && (
-                          <span className="no-underline text-muted"> — cancelled{o.note ? ` (${o.note})` : ""}</span>
+                          <span className="no-underline text-muted">, cancelled{o.note ? ` (${o.note})` : ""}</span>
                         )}
                         {o.movedToIso && (
                           <span className="no-underline text-muted">
-                            {" "}— moved to <LocalTime iso={o.movedToIso} format="long" />
+                            {", "}moved to <LocalTime iso={o.movedToIso} format="long" />
                             {o.note ? ` (${o.note})` : ""}
                           </span>
                         )}
@@ -414,7 +414,7 @@ export default function LeadConsole({
             <p className="text-sm text-red-600">{settingsState.error}</p>
           )}
           {settingsState.ok && !savingSettings && (
-            <p className="text-sm" style={{ color: "var(--color-green)" }}>
+            <p className="text-sm text-green-dark">
               {settingsState.message ?? "Saved."}
             </p>
           )}
@@ -455,7 +455,7 @@ export default function LeadConsole({
               "waiting for the Meet link (Calendar sync)."
             ) : schedule.meetConfigError ? (
               <span className="text-red-600">
-                failed — {schedule.meetConfigError}{" "}
+                failed: {schedule.meetConfigError}{" "}
                 <button
                   type="button"
                   className="text-purple hover:underline"
@@ -489,7 +489,7 @@ export default function LeadConsole({
             AI drafting:{" "}
             {aiReady
               ? "ready."
-              : "not configured on this server — transcripts are still collected; minutes are written by hand."}
+              : "not configured on this server, transcripts are still collected; minutes are written by hand."}
           </li>
         </ul>
       </div>
@@ -520,7 +520,7 @@ export default function LeadConsole({
             type="email"
             required
             placeholder="Add a lead by email"
-            className="text-sm flex-1 min-w-0"
+            className="field text-sm flex-1 min-w-0"
           />
           <button type="submit" className="btn text-sm" disabled={adding}>
             {adding ? "Adding…" : "Add"}
@@ -532,7 +532,7 @@ export default function LeadConsole({
         </p>
         {addState.error && <p className="text-sm text-red-600 mt-2">{addState.error}</p>}
         {addState.ok && addState.message && !adding && (
-          <p className="text-sm mt-2" style={{ color: "var(--color-green)" }}>
+          <p className="text-sm mt-2 text-green-dark">
             {addState.message}
           </p>
         )}
@@ -618,7 +618,7 @@ export default function LeadConsole({
             type="email"
             required
             placeholder="Invite a participant by email"
-            className="text-sm flex-1 min-w-0"
+            className="field text-sm flex-1 min-w-0"
           />
           <button type="submit" className="btn text-sm" disabled={inviting}>
             {inviting ? "Inviting…" : "Invite"}
@@ -633,7 +633,7 @@ export default function LeadConsole({
           <p className="text-sm text-red-600 mt-2">{inviteState.error}</p>
         )}
         {inviteState.ok && inviteState.message && !inviting && (
-          <p className="text-sm mt-2" style={{ color: "var(--color-green)" }}>
+          <p className="text-sm mt-2 text-green-dark">
             {inviteState.message}
           </p>
         )}

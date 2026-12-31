@@ -47,7 +47,7 @@ Not part of the authenticated areas but the path that *creates* accounts (full d
 - Branch **individual** vs **organization**, and class (Contributor / Associate).
 - **Displays the Membership Agreement** inline — the **PDF at the admin-configured URL** (active `AgreementDocument`); the user must view it and explicitly accept. The signature records the agreement **version + URL + hash**, so swapping the config to a new PDF only affects future signatures.
 - Email OTP verify → fill fields → accept the agreement → type name to sign (`SignatureRecord`).
-- **Optional consent** — a checkbox to let the Foundation announce the membership on its social networks (`socialAnnouncementConsent`). Organizations may also provide an optional **logo** (`logoUri`) for future homepage display.
+- **Optional consent** — a checkbox to let the Foundation announce the membership on its social networks (`socialAnnouncementConsent`). Organizations may also provide an optional **logo** (`logoUri`) for future homepage display, with one consent for veranafoundation.org (`logoDisplayConsent`) and a separate one for the other Verana websites (`logoVeranaSitesConsent`).
 - Creates `Member` (+ `Membership`), seeds the signer as first `MemberAccess{ role: manager }`, signs them in, emails the executed PDF.
 - Associate → continues to invoice/payment before activation.
 

@@ -6,8 +6,8 @@ partnerships), and runs two membership classes (Associate and Contributor).
 
 Built with **Next.js 15** (App Router, standalone output) and **Tailwind CSS v4**, backed by **PostgreSQL** via **Prisma**. Sister site to [veranacouncil.org](https://github.com/verana-labs/veranacouncil.org-website):
 it shares the information architecture but has its own *open-source commons*
-personality (Space Grotesk display type, purple + green palette, GitHub-flavored
-layout).
+personality (Source Serif 4 headings, Inter text, and one-ink purple engravings of
+classical buildings).
 
 > The Foundation is **in formation**, stewarded by 2060 OÜ pre-incorporation.
 

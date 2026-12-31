@@ -9,12 +9,14 @@ import { COUNTRIES, flagEmoji } from "@/app/lib/countries";
  * input named `name` (so the form submits the code, not the display label).
  */
 export default function CountrySelect({
+  id,
   name,
   required,
   defaultValue,
   placeholder = "Search countries…",
   onChange,
 }: {
+  id?: string;
   name: string;
   required?: boolean;
   defaultValue?: string;
@@ -32,7 +34,7 @@ export default function CountrySelect({
   );
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const listId = useId();
 
   const matches = useMemo(() => {
@@ -44,14 +46,9 @@ export default function CountrySelect({
     );
   }, [query]);
 
-  // Close the dropdown when clicking outside.
   useEffect(() => {
-    function onDocClick(e: MouseEvent) {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, []);
+    if (open) listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
 
   function select(c: { code: string; name: string }) {
     setCode(c.code);
@@ -84,7 +81,7 @@ export default function CountrySelect({
   const flag = flagEmoji(code);
 
   return (
-    <div ref={rootRef} className="relative">
+    <div className="relative">
       {/* Submitted value: the 2-letter code. */}
       <input type="hidden" name={name} value={code} required={required} />
       <div className="relative">
@@ -94,8 +91,14 @@ export default function CountrySelect({
           </span>
         )}
         <input
+          id={id}
           type="text"
           role="combobox"
+          aria-autocomplete="list"
+          aria-required={required}
+          aria-activedescendant={
+            open && matches[active] ? `${listId}-${matches[active].code}` : undefined
+          }
           aria-expanded={open}
           aria-controls={listId}
           autoComplete="off"
@@ -108,7 +111,13 @@ export default function CountrySelect({
             setActive(0);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
+          onBlur={() => {
+            setOpen(false);
+            const typed = query.trim().toLowerCase();
+            const exact = COUNTRIES.find((c) => c.name.toLowerCase() === typed);
+            if (!code && exact) select(exact);
+          }}
           onKeyDown={onKeyDown}
           className="field w-full"
           // Inline style: .form-field input's padding outranks a pl-* utility,
@@ -119,27 +128,31 @@ export default function CountrySelect({
 
       {open && (
         <ul
+          ref={listRef}
           id={listId}
           role="listbox"
+          tabIndex={-1}
+          onMouseDown={(e) => e.preventDefault()}
           className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded border border-rule bg-elevated py-1 text-sm shadow-lg"
         >
           {matches.length === 0 ? (
             <li className="px-3 py-2 text-muted">No match</li>
           ) : (
             matches.map((c, i) => (
-              <li key={c.code} role="option" aria-selected={c.code === code}>
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => select(c)}
-                  className={`flex w-full items-center gap-2 px-3 py-1.5 text-left ${
-                    i === active ? "bg-rule/40" : ""
-                  } ${c.code === code ? "font-medium" : ""}`}
-                >
-                  <span>{flagEmoji(c.code)}</span>
-                  <span className="flex-1">{c.name}</span>
-                  <span className="text-muted">{c.code}</span>
-                </button>
+              <li
+                key={c.code}
+                id={`${listId}-${c.code}`}
+                role="option"
+                aria-selected={c.code === code}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => select(c)}
+                className={`flex cursor-pointer items-center gap-2 px-3 py-1.5 ${
+                  i === active ? "bg-rule/40" : ""
+                } ${c.code === code ? "font-medium" : ""}`}
+              >
+                <span aria-hidden="true">{flagEmoji(c.code)}</span>
+                <span className="flex-1">{c.name}</span>
+                <span className="text-muted">{c.code}</span>
               </li>
             ))
           )}

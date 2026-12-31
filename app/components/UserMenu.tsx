@@ -45,6 +45,7 @@ export default function UserMenu({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
@@ -55,11 +56,19 @@ export default function UserMenu({
   }, []);
 
   return (
-    <div className="relative" ref={ref}>
+    <div
+      className="relative"
+      ref={ref}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        setOpen(false);
+        buttonRef.current?.focus();
+      }}
+    >
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
         className="block h-8 w-8 rounded-full overflow-hidden ring-1 ring-rule"
@@ -68,7 +77,7 @@ export default function UserMenu({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.image} alt="" className="h-8 w-8 object-cover" />
         ) : (
-          <span className="grid h-8 w-8 place-items-center bg-purple text-white text-xs font-semibold">
+          <span className="grid h-8 w-8 place-items-center bg-purple text-on-purple text-xs font-semibold">
             {avatarLabel(user.name, user.email)}
           </span>
         )}
@@ -76,7 +85,6 @@ export default function UserMenu({
 
       {open && (
         <div
-          role="menu"
           className="absolute right-0 mt-2 w-56 rounded-lg border border-rule bg-surface shadow-lg py-1 text-sm z-50"
         >
           <div className="px-3 py-2">
@@ -88,7 +96,6 @@ export default function UserMenu({
             <Link
               key={a.href}
               href={a.href}
-              role="menuitem"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2.5 px-3 py-2 hover:bg-rule/30"
             >
@@ -101,7 +108,6 @@ export default function UserMenu({
           <div className="border-t border-rule my-1" />
           <button
             type="button"
-            role="menuitem"
             onClick={() => signOut({ callbackUrl: "/" })}
             className="flex w-full items-center gap-2.5 px-3 py-2 hover:bg-rule/30 text-left"
           >

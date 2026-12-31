@@ -66,9 +66,8 @@ export default async function AccountPage({
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <p className="tag mb-4">Account</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
             Your account
           </h1>
@@ -89,7 +88,7 @@ export default async function AccountPage({
         <section className="border-b border-rule">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-4">
             {paidBanner === "received" && (
-              <div className="card max-w-2xl border-l-4 border-l-emerald-600">
+              <div className="card max-w-2xl border-emerald-600!">
                 <h3>Payment received</h3>
                 <p className="text-sm text-muted leading-relaxed">
                   Thank you — your membership is active. A receipt is on its way
@@ -98,7 +97,7 @@ export default async function AccountPage({
               </div>
             )}
             {paidBanner === "processing" && (
-              <div className="card max-w-2xl border-l-4 border-l-purple">
+              <div className="card max-w-2xl border-purple!">
                 <h3>Payment in progress</h3>
                 <p className="text-sm text-muted leading-relaxed">
                   Bank transfers can take 1–2 business days to settle. Your
@@ -108,7 +107,7 @@ export default async function AccountPage({
               </div>
             )}
             {payError && (
-              <div className="card max-w-2xl border-l-4 border-l-red-600">
+              <div className="card max-w-2xl border-red-600!">
                 <h3>Payment unavailable</h3>
                 <p className="text-sm text-muted leading-relaxed">
                   We couldn&rsquo;t start the online payment. Please try again in
@@ -186,7 +185,6 @@ export default async function AccountPage({
           {orgs.length > 0 && (
             <section>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <p className="tag mb-3">Organizations</p>
                 <h2 className="display text-3xl">Organizations you belong to</h2>
                 <div className="accent-line mt-4 mb-10" />
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -209,6 +207,7 @@ export default async function AccountPage({
                           : null
                       }
                       logoConsent={l.member.logoDisplayConsent}
+                      logoVeranaSitesConsent={l.member.logoVeranaSitesConsent}
                       agreementHref={
                         // Only managers (incl. the signer) may download the
                         // signed agreement — not representatives.

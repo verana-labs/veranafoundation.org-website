@@ -218,6 +218,7 @@ export async function publishSession(_prev: ActionState, formData: FormData): Pr
   if (!parsed) return { error: "Invalid input." };
   const a = await actor();
   const res = await wg.publishSession(a, parsed.sessionId, parsed.input);
+  if (!res.ok) return res;
   const wgId = await sessionWgId(parsed.sessionId);
   if (wgId) await revalidateWg(wgId);
   return res;

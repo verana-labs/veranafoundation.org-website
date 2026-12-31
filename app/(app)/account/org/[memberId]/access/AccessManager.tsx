@@ -28,7 +28,7 @@ export default function AccessManager({
   );
 
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8">
       <section>
         <h2 className="display text-xl">Add someone</h2>
         <form action={addAction} className="space-y-1 mt-3 max-w-md">

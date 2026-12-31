@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 export default function CookiesPage() {
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <p className="tag mb-4">Legal</p>
           <h1 className="display text-4xl sm:text-5xl">Cookie Policy</h1>
           <div className="accent-line mt-6" />
-          <p className="text-xs tracking-wider uppercase text-muted mt-8">
-            <strong className="text-ink">Last updated.</strong> 2026-06-06
+          <p className="text-sm text-muted mt-8">
+            <strong className="text-ink">Last updated.</strong> 2026-12-30
           </p>
         </div>
       </section>
@@ -29,18 +29,18 @@ export default function CookiesPage() {
         <h2>What we set</h2>
         <ul>
           <li>
-            <strong>Consent preference</strong> — your choice from the cookie
+            <strong>Consent preference</strong>: your choice from the cookie
             banner is stored under <code>vf-cookie-consent</code> in your
             browser&rsquo;s <code>localStorage</code>. It is not a cookie, is not
             transmitted to any server, and is scoped to this site only.
           </li>
           <li>
-            <strong>Theme &amp; UI preferences</strong> — your light/dark choice
+            <strong>Theme &amp; UI preferences</strong>: your light/dark choice
             (<code>vf-theme</code>) and dismissed announcement are likewise stored
             in <code>localStorage</code>.
           </li>
           <li>
-            <strong>Analytics (optional)</strong> — if you select{" "}
+            <strong>Analytics (optional)</strong>: if you select{" "}
             <em>Accept all</em>, a privacy-respecting analytics tag may set
             first-party cookies to count pageviews. Choosing{" "}
             <em>Essential only</em> sets none. The specific provider is listed in

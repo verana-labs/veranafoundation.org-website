@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ContactForm from "./ContactForm";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,129 +12,80 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="contact" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Contact</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight">
             Talk to the Foundation
           </h1>
           <div className="accent-line mt-6" />
-          <p className="mt-8 text-muted max-w-2xl leading-relaxed">
-            The form below is the way to reach us. We do not publish email
-            addresses — they collect more spam than signal — so every inquiry is
-            handled internally without exposing a contact endpoint.
+          <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
+            Use the form below. We reply within a few business days.
           </p>
         </div>
       </section>
 
-      <section className="border-b border-rule">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid md:grid-cols-12 gap-10">
-            <aside className="md:col-span-4 order-2 md:order-1">
-              <p className="tag mb-3">Why this form</p>
-              <h2 className="display text-2xl">Routed internally.</h2>
-              <ul className="mt-6 space-y-4 text-sm text-muted">
-                <li>No email addresses exposed — nothing in HTML or metadata.</li>
-                <li>
-                  Self-hosted anti-abuse (honeypot + time-to-submit). No
-                  Turnstile, hCaptcha, or reCAPTCHA.
-                </li>
-                <li>No cookies set by this form.</li>
-                <li>
-                  Submissions are confidential while the Foundation is in
-                  formation.
-                </li>
-              </ul>
-              <p className="text-xs text-muted mt-8">
-                Full details in the{" "}
-                <a href="/privacy" className="text-purple underline">
-                  Privacy Policy
-                </a>
-                .
-              </p>
-            </aside>
-
-            <div className="md:col-span-8 order-1 md:order-2">
-              <p className="tag mb-3">Send a message</p>
-              <h2 className="display text-2xl mb-6">
-                Every message is routed to the right person
-              </h2>
-              <ContactForm />
-            </div>
+      <section>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-12 gap-x-8 gap-y-12">
+          <div className="md:col-span-8">
+            <h2 className="display text-4xl lg:text-5xl mb-8">Send a message</h2>
+            <ContactForm />
           </div>
-        </div>
-      </section>
-
-      {/* Other ways */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">Other ways to reach us</p>
-          <h2 className="display text-2xl mb-8">If the form isn&rsquo;t your preference</h2>
-          <div className="grid sm:grid-cols-2 gap-6 max-w-4xl">
-            <div className="card">
-              <h3>GitHub</h3>
-              <p className="text-sm text-muted">
-                Open an issue or pull request on the open-source repos.
+          <aside className="md:col-span-4 grid gap-10 content-start">
+            <div className="ruled">
+              <h2>Confidentiality</h2>
+              <p>
+                Your message is confidential while the Foundation is in formation.
+                Read the <Link href="/privacy">Privacy Policy</Link> for details.
               </p>
-              <a
-                href="https://github.com/verana-labs"
-                rel="noopener"
-                className="text-sm text-purple hover:underline"
-              >
+            </div>
+            <div className="ruled">
+              <h2>GitHub</h2>
+              <p>Open an issue or pull request on the open-source repos.</p>
+              <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                 github.com/verana-labs ↗
               </a>
             </div>
-            <div className="card">
-              <h3>Working groups</h3>
-              <p className="text-sm text-muted">
-                Members participate in the open working groups.
-              </p>
-              <a href="/working-groups" className="text-sm text-purple hover:underline">
-                Explore the working groups →
-              </a>
-            </div>
-            <div className="card">
-              <h3>In person</h3>
-              <p className="text-sm text-muted">
-                Contributors present at the Internet Identity Workshop and
-                adjacent standards venues.
+            <div className="ruled">
+              <h2>In person</h2>
+              <p>
+                Contributors present at the Internet Identity Workshop and other
+                standards events.
               </p>
             </div>
-            <div className="card">
-              <h3>Press kit</h3>
-              <p className="text-sm text-muted">
-                Logos and boilerplate on request — use inquiry type{" "}
-                <em>Press</em> on the form.
+            <div className="ruled">
+              <h2>Press</h2>
+              <p>
+                Logos and a short description are available on request. Choose{" "}
+                <em>Press or analyst</em> in the form.
               </p>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
 
-      {/* Office & legal */}
-      <section className="reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-12 gap-10">
+      <section className="border-t border-rule">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-12 gap-x-8 gap-y-10">
           <div className="md:col-span-4">
-            <p className="tag mb-3">Office &amp; legal</p>
-            <h2 className="display text-2xl">Who you&rsquo;re talking to</h2>
-            <div className="accent-line mt-4" />
+            <h2 className="display text-4xl lg:text-5xl">Office and legal</h2>
           </div>
           <div className="md:col-span-8">
             <address className="not-italic text-muted leading-relaxed">
               <strong className="text-ink block text-lg">
                 Verana Foundation (in formation)
               </strong>
-              represented by 2060 OÜ, Ahtri tn 12, 10151 Tallinn, Estonia
+              represented by 2060 OÜ, Narva mnt 5, 10117 Tallinn, Estonia
             </address>
-            <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4 mt-6 text-sm">
+            <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mt-6 text-sm">
               <div>
-                <dt className="text-xs tracking-wider uppercase text-muted">
+                <dt className="text-sm text-muted">
                   Steward (registry)
                 </dt>
                 <dd className="text-ink mt-1">2060 OÜ · 16853041 (Estonia)</dd>
               </div>
               <div>
-                <dt className="text-xs tracking-wider uppercase text-muted">
+                <dt className="text-sm text-muted">
                   Foundation entity
                 </dt>
                 <dd className="text-ink mt-1">To be confirmed on incorporation</dd>
@@ -140,7 +93,7 @@ export default function ContactPage() {
             </dl>
             <p className="text-sm text-muted mt-8">
               For privacy / GDPR matters, use the form above with inquiry type{" "}
-              <em>General</em> and begin the message with <em>&ldquo;Legal:&rdquo;</em>.
+              <em>General inquiry</em> and begin the message with <em>&ldquo;Legal:&rdquo;</em>.
             </p>
           </div>
         </div>

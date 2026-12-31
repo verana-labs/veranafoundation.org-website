@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signOut } from "next-auth/react";
 import UserMenu, { type MeUser, type MeAction } from "@/app/components/UserMenu";
 
@@ -21,6 +21,7 @@ const THEME_KEY = "vf-theme";
 export default function Nav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [me, setMe] = useState<Me | undefined>(undefined);
 
@@ -37,8 +38,23 @@ export default function Nav() {
   }, [pathname]);
 
   useEffect(() => {
+    document.documentElement.toggleAttribute("data-member", !!me?.isMember);
+  }, [me]);
+
+  useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
@@ -70,21 +86,22 @@ export default function Nav() {
                 aria-hidden="true"
               >
                 <path
-                  fill="#763EF0"
+                  fill="currentColor"
                   d="M26.9932 51.6972L5.805 11.0977L2.91263 16.2161L0 10.6048L5.98725 0L26.9932 40.2483L47.9993 0L54 10.6217L51.0773 16.2161L48.1849 11.0977L26.9932 51.6972Z"
                 />
                 <path
-                  fill="#1FB57A"
+                  fill="currentColor"
                   d="M13.696 0L26.9935 25.4637L39.9367 0H13.696Z"
                 />
               </svg>
               <span>
-                Verana<span className="dot">Foundation</span>
+                Verana{" "}
+                <span className="dot">Foundation</span>
               </span>
             </Link>
 
             <nav
-              className="hidden md:flex items-center gap-8"
+              className="hidden lg:flex items-center gap-8"
               aria-label="Primary"
             >
               {NAV_LINKS.map((link) => (
@@ -99,7 +116,7 @@ export default function Nav() {
               ))}
             </nav>
 
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3">
               {me === undefined ? null : me.user ? (
                 <UserMenu user={me.user} actions={me.actions} />
               ) : (
@@ -151,7 +168,7 @@ export default function Nav() {
               </button>
             </div>
 
-            <div className="flex items-center gap-1 md:hidden">
+            <div className="flex items-center gap-1 lg:hidden">
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -190,12 +207,13 @@ export default function Nav() {
                 </svg>
               </button>
               <button
+                ref={menuButtonRef}
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 className="p-2 -mr-2 text-ink"
-                aria-label="Open menu"
+                aria-label="Menu"
               >
                 <svg
                   width="24"
@@ -213,11 +231,19 @@ export default function Nav() {
           </div>
 
           {menuOpen && (
-            <div
+            <nav
               id="mobile-menu"
-              className="md:hidden pb-4 flex flex-col items-start"
+              aria-label="Primary"
+              className="lg:hidden pb-4 flex flex-col items-start max-h-[calc(100dvh-4rem)] overflow-y-auto"
             >
-              {NAV_LINKS.map((link) => (
+              <Link
+                href="/#specifications"
+                className="block w-full py-2 nav-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                Standards
+              </Link>
+              {[...NAV_LINKS, { href: "/contact", label: "Contact" }].map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -263,7 +289,7 @@ export default function Nav() {
                   Sign in
                 </Link>
               )}
-            </div>
+            </nav>
           )}
         </div>
       </header>

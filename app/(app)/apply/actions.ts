@@ -75,6 +75,7 @@ async function maybeSaveLogo(
       memberId,
       file,
       displayConsent: formData.get("logoDisplayConsent") === "on",
+      veranaSitesConsent: formData.get("logoVeranaSitesConsent") === "on",
       actor,
     });
   } catch (e) {

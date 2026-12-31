@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "About",
@@ -10,171 +11,122 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="about" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">About</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
-            The non-profit steward of the open trust layer
+            A non-profit for open standards
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            The Verana Foundation is a non-profit dedicated to rebuilding
-            digital trust in an era of agentic AI, identity theft,
-            misinformation, and opaque governance. It stewards open standards
-            and decentralized infrastructure for secure, verifiable,
-            interoperable, and privacy-respecting communication between people,
-            services, and AI agents.
+            We look after open standards and software that let people, services
+            and AI agents prove who they are.
           </p>
         </div>
       </section>
 
-      {/* What we steward */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <p className="tag mb-3">What we steward</p>
-          <h2 className="display text-3xl">
-            The ecosystem&rsquo;s shared, off-network assets
-          </h2>
-          <div className="accent-line mt-4 mb-10" />
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="card">
-              <span className="badge badge-purple self-start">
-                CC BY-SA 4.0
-              </span>
+      <section className="reveal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <h2 className="display text-4xl lg:text-5xl mb-10">Standards, software and token</h2>
+          <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
+            <div className="ruled">
               <h3>Specifications</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                The Foundation <strong className="text-ink">owns and hosts</strong>{" "}
-                the two specifications, authored in the open (2060 is lead
-                author). Both are licensed Creative Commons
-                Attribution-ShareAlike 4.0.
-              </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <a
-                  href="https://verana-labs.github.io/verifiable-trust-spec/"
-                  rel="noopener"
-                  className="text-purple hover:underline"
-                >
-                  Verifiable Trust ↗
-                </a>
-                <a
-                  href="https://verana-labs.github.io/verifiable-trust-vpr-spec/"
-                  rel="noopener"
-                  className="text-purple hover:underline"
-                >
-                  Verifiable Public Registry (VPR) ↗
-                </a>
-              </div>
-            </div>
-            <div className="card">
-              <span className="badge badge-green self-start">open source</span>
-              <h3>Open-source software</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                The Foundation{" "}
-                <strong className="text-ink">
-                  hosts, stewards and maintains
-                </strong>{" "}
-                the reference implementations, released as open source;
-                copyright is held by the contributors, so the Foundation
-                stewards rather than owns the code.
+              <p>
+                The Foundation <strong>owns and hosts</strong> both
+                specifications. They are written in the open, and 2060 is the
+                lead author. License: CC BY-SA 4.0.
               </p>
               <a
-                href="https://github.com/verana-labs"
-                rel="noopener"
-                className="text-sm text-purple hover:underline mt-auto self-end"
+                href="https://verana-labs.github.io/verifiable-trust-spec/"
+                target="_blank" rel="noopener"
               >
+                Verifiable Trust ↗
+              </a>
+              <a
+                href="https://verana-labs.github.io/verifiable-trust-vpr-spec/"
+                target="_blank" rel="noopener"
+              >
+                Verifiable Public Registry (VPR) ↗
+              </a>
+            </div>
+            <div className="ruled">
+              <h3>Open-source software</h3>
+              <p>
+                The Foundation <strong>hosts, stewards and maintains</strong>{" "}
+                the reference software. Contributors hold the copyright, so the
+                Foundation does not own the code.
+              </p>
+              <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                 github.com/verana-labs ↗
               </a>
             </div>
-            <div className="card">
-              <span className="badge self-start">utility token</span>
+            <div className="ruled">
               <h3>VNA token</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                The Foundation, via the Verana BVI Token Issuer, issues and
-                administers the VNA token, the protocol&rsquo;s native utility
-                token, <strong className="text-ink">which it does not own</strong>.
+              <p>
+                VNA is the protocol&rsquo;s native utility token. The Foundation
+                issues and administers it via the Verana BVI Token Issuer, but{" "}
+                <strong>does not own it</strong>.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Status & membership */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-2 gap-6">
-          <div className="card">
-            <span className="badge self-start">in formation</span>
-            <h3>Status</h3>
-            <p className="text-sm text-muted leading-relaxed">
-              The Foundation is a non-profit structured so that no single party
-              can capture it. It is{" "}
-              <strong className="text-ink">in formation</strong>;{" "}
-              <a
-                href="https://2060.io"
-                rel="noopener"
-                className="text-purple hover:underline"
-              >
+      <section className="reveal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 grid md:grid-cols-2 gap-x-8 gap-y-12">
+          <div className="ruled">
+            <h2>Status</h2>
+            <p>
+              The Foundation is a non-profit, structured so that no single party
+              can capture it. It is <strong>in formation</strong>.{" "}
+              <a href="https://2060.io" target="_blank" rel="noopener">
                 2060 OÜ
               </a>{" "}
-              acts as its organizer and steward pre-incorporation. The final
-              entity map and jurisdiction are being confirmed.
+              organizes and stewards it until it is incorporated. The final legal
+              entities and jurisdiction are being confirmed.
             </p>
           </div>
-          <div className="card">
-            <span className="badge badge-green self-start">two classes</span>
-            <h3>Membership</h3>
-            <p className="text-sm text-muted leading-relaxed">
-              There are two membership classes —{" "}
-              <strong className="text-ink">Associate Member</strong> and{" "}
-              <strong className="text-ink">Contributor Member</strong> — the
-              latter open to both organizations and individuals. Founding
-              members are 2060 OÜ, Mobiera, and Orchestrating Identity. To
-              participate in the working groups, see{" "}
-              <Link
-                href="/working-groups"
-                className="text-purple hover:underline"
-              >
-                Working Groups
-              </Link>
-              .
+          <div className="ruled">
+            <h2>Membership</h2>
+            <p>
+              There are two classes, <strong>Associate Member</strong> and{" "}
+              <strong>Contributor Member</strong>. Contributor Member is open to
+              organizations and individuals. The founding members are 2060 OÜ,
+              Mobiera and Orchestrating Identity.
             </p>
-            <Link
-              href="/join"
-              className="text-sm text-purple hover:underline mt-auto self-end"
-            >
-              Compare membership and join →
-            </Link>
+            <Link href="/join">Compare membership and join →</Link>
           </div>
         </div>
       </section>
 
-      {/* What the Foundation is not */}
-      <section className="reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div
-            className="card border-l-[3px]"
-            style={{ borderLeftColor: "var(--color-purple)" }}
-          >
-            <h3>What the Foundation is not</h3>
-            <ul className="text-sm text-muted leading-relaxed list-disc pl-5 space-y-1">
-              <li>
-                Not the network&rsquo;s governance or security body — that is
-                the{" "}
-                <a
-                  href="https://veranacouncil.org"
-                  rel="noopener"
-                  className="text-purple hover:underline"
-                >
-                  Verana Council
-                </a>
-                .
-              </li>
-              <li>It does not run validator nodes.</li>
-              <li>It does not own the VNA token.</li>
-              <li>It does not hold commercial customer contracts.</li>
-              <li>It is not a product vendor.</li>
-            </ul>
-          </div>
+      <section className="band reveal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-[1fr_1fr_26rem] gap-y-8">
+          <h2 className="display text-4xl lg:text-5xl max-w-sm">
+            What the Foundation does not do
+          </h2>
+          <ul className="lg:col-span-2 display text-2xl lg:text-3xl leading-snug">
+            <li className="border-t border-rule py-5">
+              It does not govern or secure the network. The{" "}
+              <a
+                href="https://veranacouncil.org"
+                target="_blank" rel="noopener"
+                className="underline underline-offset-4 decoration-1"
+              >
+                Verana Council
+              </a>{" "}
+              does.
+            </li>
+            <li className="border-t border-rule py-5">
+              It does not run validator nodes.
+            </li>
+            <li className="border-t border-rule py-5">
+              It does not hold commercial customer contracts.
+            </li>
+            <li className="border-y border-rule py-5">
+              It does not sell products.
+            </li>
+          </ul>
         </div>
       </section>
     </>

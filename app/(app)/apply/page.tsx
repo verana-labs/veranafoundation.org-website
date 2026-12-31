@@ -53,17 +53,16 @@ export default async function ApplyPage({
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <p className="tag mb-4">Join</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
             Join the Foundation
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            Contributor membership is free; Associate (supporting) membership
-            pays annual dues by organization size. Review and sign the
-            Membership Agreement to join.
+            Contributor membership is free. Associate membership has annual dues
+            that depend on the size of your organization. To join, review and
+            sign the Membership Agreement.
           </p>
         </div>
       </section>
@@ -83,7 +82,7 @@ export default async function ApplyPage({
             />
           ) : (
             <p className="text-muted">
-              Membership applications aren&rsquo;t open yet — no Membership
+              Membership applications aren&rsquo;t open yet. No Membership
               Agreement is configured.
             </p>
           )}

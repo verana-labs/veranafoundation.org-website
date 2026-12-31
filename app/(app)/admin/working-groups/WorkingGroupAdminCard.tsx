@@ -134,9 +134,9 @@ function LeadsEditor({ wg }: { wg: AdminWg }) {
           type="email"
           required
           placeholder="lead@example.org"
-          className="text-sm flex-1 min-w-0"
+          className="field text-sm flex-1 min-w-0"
         />
-        <button type="submit" className="btn text-sm" disabled={adding}>
+        <button type="submit" className="btn btn-secondary text-sm whitespace-nowrap" disabled={adding}>
           {adding ? "Adding…" : "Add lead"}
         </button>
       </form>
@@ -144,12 +144,12 @@ function LeadsEditor({ wg }: { wg: AdminWg }) {
         <p className="text-sm text-red-600 mt-2">{state.error ?? removeError}</p>
       )}
       {!state.error && state.ok && state.message && !adding && (
-        <p className="text-sm mt-2" style={{ color: "var(--color-green)" }}>
+        <p className="text-sm mt-2 text-green-dark">
           {state.message}
         </p>
       )}
       {inviteNote && !pending && (
-        <p className="text-sm mt-2" style={{ color: "var(--color-green)" }}>
+        <p className="text-sm mt-2 text-green-dark">
           {inviteNote}
         </p>
       )}
@@ -196,8 +196,6 @@ export default function WorkingGroupAdminCard({ wg }: { wg: AdminWg }) {
       ref={rootRef}
       className="wg-tile relative"
       style={{
-        borderLeftWidth: 4,
-        borderLeftColor: enabled ? "var(--color-green)" : "#9ca3af",
         opacity: enabled ? 1 : 0.85,
       }}
     >
@@ -274,7 +272,7 @@ export default function WorkingGroupAdminCard({ wg }: { wg: AdminWg }) {
         </form>
       ) : (
         <>
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <p className="display text-lg text-ink">{wg.name}</p>
             <div className="flex items-center gap-2 flex-shrink-0">
               <span

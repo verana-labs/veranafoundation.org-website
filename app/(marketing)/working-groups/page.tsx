@@ -9,6 +9,7 @@ import WorkingGroupCards from "@/app/components/WorkingGroupCards";
 import { WG_REGIONS, regionLabel } from "@/app/lib/regions";
 import { languageNative } from "@/app/lib/languages";
 import type { WgRegion } from "@prisma/client";
+import PageHeadArt from "@/app/components/PageHeadArt";
 
 export const metadata: Metadata = {
   title: "Working groups",
@@ -34,14 +35,19 @@ function FilterChips({
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
       <span className="text-muted">{label}:</span>
-      <Link href={hrefFor(null)} className={`badge ${active ? "" : "badge-purple"}`}>
+      <Link
+        href={hrefFor(null)}
+        className={`badge badge-filter ${active ? "" : "badge-purple"}`}
+        aria-current={active ? undefined : "true"}
+      >
         All
       </Link>
       {options.map((o) => (
         <Link
           key={o.value}
           href={hrefFor(o.value)}
-          className={`badge ${active === o.value ? "badge-purple" : ""}`}
+          className={`badge badge-filter ${active === o.value ? "badge-purple" : ""}`}
+          aria-current={active === o.value ? "true" : undefined}
         >
           {o.label}
         </Link>
@@ -88,7 +94,8 @@ export default async function WorkingGroupsPage({
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-rule">
+      <section className="band page-head">
+        <PageHeadArt name="working-groups" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <p className="tag mb-4">Working groups</p>
           <h1 className="display text-4xl sm:text-5xl leading-tight max-w-3xl">
@@ -96,42 +103,31 @@ export default async function WorkingGroupsPage({
           </h1>
           <div className="accent-line mt-6" />
           <p className="mt-8 text-lg text-muted max-w-2xl leading-relaxed">
-            The working groups author the specifications, build and maintain the
-            open-source software, and shape the open trust layer. Join the ones
-            your membership grants — across every organization you belong to —
-            and the meetings land straight in your calendar.
+            The groups write the specifications and maintain the software. Join the
+            ones your membership covers and the meetings land in your calendar.
           </p>
         </div>
       </section>
 
-      {/* Membership-required notice — only for visitors who can't join yet */}
       {showMembershipNotice && (
-        <section className="border-b border-rule reveal">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div className="card border-l-[3px]" style={{ borderLeftColor: "var(--color-purple)" }}>
-              <h2 className="display text-xl">
-                Working-group participation requires membership
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                Joining a working group requires Foundation membership. Most are open
-                to <strong className="text-ink">Associate</strong> or{" "}
-                <strong className="text-ink">Contributor</strong> members; the{" "}
-                <strong className="text-ink">Business Cases WG</strong> requires{" "}
-                <strong className="text-ink">Associate</strong> membership.{" "}
-                <Link href="/join" className="text-purple hover:underline">
-                  Compare &amp; join →
-                </Link>{" "}
-                Anyone may still use, fork, read, and file issues against the public
-                open-source code and specifications; working-group participation and
-                formal contributions are members-only.
-              </p>
-            </div>
+        <section className="border-b border-rule">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:grid lg:grid-cols-[1fr_1fr_26rem]">
+            <h2 className="display text-2xl">Working groups are for Foundation members</h2>
+            <p className="mt-2 lg:mt-0 lg:col-span-2 text-muted">
+              Most groups are open to{" "}
+              <strong className="text-ink">Associate</strong> or{" "}
+              <strong className="text-ink">Contributor</strong> members. The{" "}
+              <strong className="text-ink">Business Cases WG</strong> requires{" "}
+              <strong className="text-ink">Associate</strong> membership.{" "}
+              <Link href="/join" className="non-member text-purple underline underline-offset-4">
+                Compare and join →
+              </Link>
+            </p>
           </div>
         </section>
       )}
 
-      {/* Working-group board */}
-      <section className="border-b border-rule reveal">
+      <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {(regions.length > 1 || languages.length > 1) && (
             <div className="mb-6 space-y-2">
@@ -154,86 +150,71 @@ export default async function WorkingGroupsPage({
             </div>
           )}
           <WorkingGroupCards groups={workingGroups} />
-          <p className="text-xs text-muted mt-4">
-            Each group's page shows its leads, meeting schedule and published
-            minutes; members join and are invited to the meetings in their own
-            calendar.
+          <p className="text-muted mt-6">
+            Each group&rsquo;s page shows its leads, meetings and published minutes.
           </p>
         </div>
       </section>
 
-      {/* Ways to contribute */}
-      <section className="border-b border-rule reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="card">
-              <span className="badge">no membership needed</span>
+      <section className="band reveal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <h2 className="display text-4xl lg:text-5xl mb-10">Three ways to take part</h2>
+          <div className="grid md:grid-cols-3 gap-x-8 gap-y-12">
+            <div className="ruled">
               <h3>Use the open-source software</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Public repos, issue trackers, and releases. Apache 2.0
-                (AGPL-3.0 for the Verifiable Public Registry); copyright held by
-                contributors.
+              <p>
+                No membership needed. Public repos, issue trackers and releases.
+                Apache 2.0, except the Verana Ledger, which is AGPL-3.0.
               </p>
-              <a
-                href="https://github.com/verana-labs"
-                rel="noopener"
-                className="text-sm text-purple hover:underline mt-auto self-end"
-              >
+              <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                 github.com/verana-labs ↗
               </a>
             </div>
-            <div className="card">
-              <span className="badge">no membership needed</span>
+            <div className="ruled">
               <h3>Implement the specifications</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Build to Verifiable Trust and VPR. Both specs are published for
-                implementers.
-              </p>
+              <p>No membership needed. Both specs are public.</p>
               <a
                 href="https://verana-labs.github.io/verifiable-trust-spec/"
-                rel="noopener"
-                className="text-sm text-purple hover:underline mt-auto self-end"
+                target="_blank" rel="noopener"
               >
-                Read the specs ↗
+                Verifiable Trust ↗
+              </a>
+              <a
+                href="https://verana-labs.github.io/verifiable-trust-vpr-spec/"
+                target="_blank" rel="noopener"
+              >
+                Verifiable Public Registry ↗
               </a>
             </div>
-            <div className="card">
-              <span className="badge badge-green">members</span>
+            <div className="ruled">
               <h3>Join to contribute</h3>
-              <p className="text-sm text-muted leading-relaxed">
-                Participate in a working group and submit formal contributions.
-                Recurring technical work joins as a{" "}
-                <strong className="text-ink">Contributor Member</strong> (free).
+              <p>
+                Only members can take part in the groups and submit formal
+                contributions. If you do technical work regularly, join as a{" "}
+                <strong>Contributor Member</strong> (free).
               </p>
-              <Link
-                href="/join"
-                className="text-sm text-purple hover:underline mt-auto self-end"
-              >
-                Join the Foundation →
-              </Link>
+              <Link href="/join" className="non-member">Join the Foundation →</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Build on Verana */}
-      <section className="reveal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="card">
-            <h3>Building an app or agent on Verana?</h3>
-            <p className="text-sm text-muted leading-relaxed">
-              The Foundation stewards the standards; the builder docs live
-              elsewhere. Start at{" "}
-              <a href="https://verana.io" rel="noopener" className="text-purple hover:underline">
-                verana.io
-              </a>{" "}
-              and{" "}
-              <a href="https://docs.verana.io" rel="noopener" className="text-purple hover:underline">
-                docs.verana.io
-              </a>
-              .
-            </p>
-          </div>
+          <p className="mt-14">
+            Building an app or agent on Verana? Start at{" "}
+            <a
+              href="https://verana.io"
+              target="_blank" rel="noopener"
+              className="underline underline-offset-4"
+            >
+              verana.io
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://docs.verana.io"
+              target="_blank" rel="noopener"
+              className="underline underline-offset-4"
+            >
+              docs.verana.io
+            </a>
+            .
+          </p>
         </div>
       </section>
     </>

@@ -54,7 +54,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
     if (res.url.includes("error=")) {
       setPending(false);
       setCode("");
-      setError("That code is invalid or has expired — try again or resend.");
+      setError("That code is invalid or has expired. Try again or resend it.");
       return;
     }
     window.location.href = callbackUrl;
@@ -88,10 +88,10 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
             placeholder="000000"
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            className="w-full rounded border border-rule bg-surface px-3 py-2 text-center text-2xl tracking-[0.4em] font-mono"
+            className="field text-center text-2xl tracking-[0.4em] font-mono"
             aria-label="Sign-in code"
           />
-          {error && <p className="text-sm text-red-600 text-center">{error}</p>}
+          {error && <p role="alert" className="text-sm text-red-600 text-center">{error}</p>}
           <button
             type="submit"
             className="btn btn-primary w-full"
@@ -159,18 +159,24 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
           void sendCode();
         }}
       >
+        <label htmlFor="login-email" className="text-sm font-medium">
+          Email
+        </label>
         <div className="relative">
           <FontAwesomeIcon
             icon={faEnvelope}
             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm"
           />
           <input
+            id="login-email"
             type="email"
+            autoComplete="email"
             required
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded border border-rule bg-surface pl-9 pr-3 py-2 text-sm"
+            className="field"
+            style={{ paddingLeft: "2.25rem" }}
           />
         </div>
         <button type="submit" className="btn btn-primary w-full" disabled={pending}>

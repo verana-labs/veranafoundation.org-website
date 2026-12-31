@@ -100,6 +100,7 @@ export async function saveMemberLogo(args: {
   memberId: string;
   file: File;
   displayConsent: boolean;
+  veranaSitesConsent: boolean;
   actor: { userId?: string | null; email: string };
 }): Promise<void> {
   const buf = Buffer.from(await args.file.arrayBuffer());
@@ -112,7 +113,11 @@ export async function saveMemberLogo(args: {
   await db.$transaction([
     db.member.update({
       where: { id: args.memberId },
-      data: { logoUri: key, logoDisplayConsent: args.displayConsent },
+      data: {
+        logoUri: key,
+        logoDisplayConsent: args.displayConsent,
+        logoVeranaSitesConsent: args.veranaSitesConsent,
+      },
     }),
     db.adminAction.create({
       data: {
@@ -121,7 +126,42 @@ export async function saveMemberLogo(args: {
         action: "member.logo_upload",
         targetType: "Member",
         targetId: args.memberId,
-        after: { key, displayConsent: args.displayConsent, bytes: data.length },
+        after: {
+          key,
+          displayConsent: args.displayConsent,
+          veranaSitesConsent: args.veranaSitesConsent,
+          bytes: data.length,
+        },
+      },
+    }),
+  ]);
+}
+
+export async function updateLogoConsent(args: {
+  memberId: string;
+  displayConsent: boolean;
+  veranaSitesConsent: boolean;
+  actor: { userId?: string | null; email: string };
+}): Promise<void> {
+  await db.$transaction([
+    db.member.update({
+      where: { id: args.memberId },
+      data: {
+        logoDisplayConsent: args.displayConsent,
+        logoVeranaSitesConsent: args.veranaSitesConsent,
+      },
+    }),
+    db.adminAction.create({
+      data: {
+        actorUserId: args.actor.userId ?? null,
+        actorEmail: args.actor.email,
+        action: "member.logo_consent",
+        targetType: "Member",
+        targetId: args.memberId,
+        after: {
+          displayConsent: args.displayConsent,
+          veranaSitesConsent: args.veranaSitesConsent,
+        },
       },
     }),
   ]);
@@ -138,7 +178,7 @@ export async function removeMemberLogo(args: {
   await db.$transaction([
     db.member.update({
       where: { id: args.memberId },
-      data: { logoUri: null, logoDisplayConsent: false },
+      data: { logoUri: null, logoDisplayConsent: false, logoVeranaSitesConsent: false },
     }),
     db.adminAction.create({
       data: {

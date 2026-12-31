@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord, faLinkedinIn, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { CONSENT_EVENT } from "./Analytics";
+import FooterMark from "./FooterMark";
 
 const CONSENT_KEY = "vf-cookie-consent";
 
@@ -35,7 +36,26 @@ export default function Footer() {
   return (
     <>
       <footer className="site-footer">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+          <Link
+            href="/"
+            className="wordmark mb-12 inline-flex items-center gap-2.5"
+          >
+            <svg viewBox="0 0 54 52" className="w-7" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M26.9932 51.6972L5.805 11.0977L2.91263 16.2161L0 10.6048L5.98725 0L26.9932 40.2483L47.9993 0L54 10.6217L51.0773 16.2161L48.1849 11.0977L26.9932 51.6972Z"
+              />
+              <path
+                fill="currentColor"
+                d="M13.696 0L26.9935 25.4637L39.9367 0H13.696Z"
+              />
+            </svg>
+            <span>
+              Verana{" "}
+              <span className="dot">Foundation</span>
+            </span>
+          </Link>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
             <div>
               <h3>Foundation</h3>
@@ -57,7 +77,7 @@ export default function Footer() {
             <div>
               <h3>Participate</h3>
               <ul className="space-y-2">
-                <li>
+                <li className="non-member">
                   <Link href="/join">Join the Foundation</Link>
                 </li>
                 <li>
@@ -67,7 +87,7 @@ export default function Footer() {
                   <Link href="/certification">Certification</Link>
                 </li>
                 <li>
-                  <a href="https://discord.gg/edjaFn252q" rel="noopener">
+                  <a href="https://discord.gg/edjaFn252q" target="_blank" rel="noopener">
                     Discord ↗
                   </a>
                 </li>
@@ -80,14 +100,14 @@ export default function Footer() {
               <h3>Open source</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="https://github.com/verana-labs" rel="noopener">
+                  <a href="https://github.com/verana-labs" target="_blank" rel="noopener">
                     GitHub ↗
                   </a>
                 </li>
                 <li>
                   <a
                     href="https://verana-labs.github.io/verifiable-trust-spec/"
-                    rel="noopener"
+                    target="_blank" rel="noopener"
                   >
                     Verifiable Trust spec ↗
                   </a>
@@ -95,7 +115,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="https://verana-labs.github.io/verifiable-trust-vpr-spec/"
-                    rel="noopener"
+                    target="_blank" rel="noopener"
                   >
                     VPR spec ↗
                   </a>
@@ -106,17 +126,17 @@ export default function Footer() {
               <h3>Related sites</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="https://veranacouncil.org" rel="noopener">
+                  <a href="https://veranacouncil.org" target="_blank" rel="noopener">
                     Verana Council ↗
                   </a>
                 </li>
                 <li>
-                  <a href="https://verana.io" rel="noopener">
+                  <a href="https://verana.io" target="_blank" rel="noopener">
                     Verana.io ↗
                   </a>
                 </li>
                 <li>
-                  <a href="https://docs.verana.io" rel="noopener">
+                  <a href="https://docs.verana.io" target="_blank" rel="noopener">
                     Documentation ↗
                   </a>
                 </li>
@@ -126,16 +146,17 @@ export default function Footer() {
           <div className="mt-14 pt-8 border-t border-rule flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
             <p>
               © {year} Verana Foundation (in formation, stewarded by{" "}
-              <a href="https://2060.io" rel="noopener">
+              <a
+                href="https://2060.io"
+                target="_blank" rel="noopener"
+                className="underline! underline-offset-2"
+              >
                 2060 OÜ
               </a>
               )
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <ul className="flex flex-wrap gap-4">
-                <li>
-                  <Link href="/members">Members</Link>
-                </li>
                 <li>
                   <Link href="/privacy">Privacy</Link>
                 </li>
@@ -162,6 +183,7 @@ export default function Footer() {
               </div>
             </div>
           </div>
+          <FooterMark />
         </div>
       </footer>
 

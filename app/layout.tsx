@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
@@ -19,11 +20,27 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
+const sourceSerif = localFont({
+  src: "./fonts/source-serif-4.woff2",
+  weight: "400",
+  variable: "--font-source-serif",
   display: "swap",
+});
+
+const sourceSerifExt = localFont({
+  src: "./fonts/source-serif-4-ext.woff2",
+  weight: "400",
+  variable: "--font-source-serif-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0, U+2B2-2B3, U+2B7-2B8, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D9C, U+1DA0, U+1DBB, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E36-1E3B, U+1E3E-1E3F, U+1E42-1E49, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF, U+2113",
+    },
+  ],
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -31,6 +48,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
+  preload: false,
 });
 
 const HOME_TITLE =
@@ -80,12 +98,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Browser UI tinting — matches the manifest theme_color (Verana purple), per
-// light/dark scheme.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#763ef0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0d11" },
+    { media: "(prefers-color-scheme: light)", color: "#4b16c9" },
+    { media: "(prefers-color-scheme: dark)", color: "#4b16c9" },
   ],
 };
 
@@ -113,7 +129,7 @@ export default function RootLayout({
       // hydrates, so the attribute intentionally differs from the server HTML.
       // Scope hydration-mismatch suppression to this element only.
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable} ${sourceSerifExt.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -121,8 +137,13 @@ export default function RootLayout({
       </head>
       <body className="bg-surface text-ink">
         <Analytics />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Nav />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

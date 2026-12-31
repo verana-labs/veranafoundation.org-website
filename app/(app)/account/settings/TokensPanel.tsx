@@ -45,7 +45,7 @@ export default function TokensPanel({
       </p>
 
       {state.secret && (
-        <div className="wg-tile mt-6" style={{ borderLeftColor: "var(--color-purple)" }}>
+        <div className="wg-tile mt-6">
           <p className="font-medium">Token &ldquo;{state.name}&rdquo; created — copy it now</p>
           <p className="text-sm text-muted mt-1">
             This is the only time the secret is shown. Store it in your assistant&apos;s

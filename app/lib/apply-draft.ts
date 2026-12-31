@@ -50,6 +50,7 @@ export const applyDraftSchema = z.object({
   logoToken: z.string().regex(/^[a-f0-9]{32}$/).optional(),
   logoExt: z.enum(["webp", "svg"]).optional(),
   logoDisplayConsent: z.boolean().optional(),
+  logoVeranaSitesConsent: z.boolean().optional(),
 });
 
 export type ApplyDraft = z.infer<typeof applyDraftSchema>;
@@ -81,6 +82,7 @@ export function draftFromFormData(fd: FormData): ApplyDraft {
     signerTitle: str("signerTitle"),
     socialAnnouncementConsent: fd.get("socialAnnouncementConsent") === "on",
     logoDisplayConsent: fd.get("logoDisplayConsent") === "on",
+    logoVeranaSitesConsent: fd.get("logoVeranaSitesConsent") === "on",
   });
 }
 

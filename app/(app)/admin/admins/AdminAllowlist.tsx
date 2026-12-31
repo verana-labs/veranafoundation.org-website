@@ -23,7 +23,7 @@ export default function AdminAllowlist({
   );
 
   return (
-    <div className="grid gap-12">
+    <div className="grid grid-cols-1 gap-12">
       {/* Add an Admin */}
       <section>
         <h2 className="display text-2xl mb-6">Add an Admin</h2>
